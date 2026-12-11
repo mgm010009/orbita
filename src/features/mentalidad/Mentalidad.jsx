@@ -14,13 +14,14 @@ export function Mentalidad() {
   const por = (m) => arts.filter((a) => a.materia === m); const lib = por('filosofia').concat(por('mentalidad')).filter((a) => !leido(a)); const hoy = lib[(dia * 5) % Math.max(1, lib.length)]; const preg = PREGUNTAS_DIARIO[dia % PREGUNTAS_DIARIO.length]; const d = lista(s, 'diario').length; const ult = [...lista(s, 'diario')].sort((a, b) => b.creado - a.creado)[0];
   return (
     <>
-      <Cabecera titulo="Mentalidad" acciones={<BotonIcono n="pluma" l="Diario" onClick={() => ir('diario')} />} />
+      <Cabecera titulo="Mentalidad" sub="Para pensar, empezar y no rendirse" acciones={<BotonIcono n="pluma" l="Diario" onClick={() => ir('diario')} />} />
+      <h2 className="ment-t">Experiencias<small>{EXPERIENCIAS.length} de medio minuto, con voz</small></h2>
       <div className="carril cine">{[...EXPERIENCIAS.slice(dia % EXPERIENCIAS.length), ...EXPERIENCIAS.slice(0, dia % EXPERIENCIAS.length)].map((x) => <button key={x.id} type="button" onClick={() => ir(`experiencia/${x.id}`)}><Horizonte escena={x.escena} /><span><b>{x.titulo}</b><small>{x.lema}</small></span><i>{uno(s, 'vista', `v:${x.id}`) ? <Icono n="ok" t={16} g={2.4} /> : <Icono n="seguir" t={16} />}</i></button>)}</div>
       {hoy && <button type="button" className="reflex" onClick={() => ir(`articulo/${hoy.id}`)}><small>Para hoy, {hoy.min} min</small><h2>{hoy.titulo}</h2><p>{hoy.entrada}</p></button>}
       <div className="salas">{['mentalidad', 'productividad', 'filosofia'].map((m) => { const l = por(m); return <button key={m} type="button" style={{ '--c': MATERIAS[m].color }} onClick={() => ir(`materia/${m}`)}><span><b>{MATERIAS[m].nombre}</b><small>{LEMA[m]}</small></span><em>{l.filter(leido).length}/{l.length}</em><Icono n="sig" t={17} /></button>; })}</div>
       <button type="button" className="preg-dia" onClick={() => ir(`diario/${encodeURIComponent(preg)}`)}><small>Tu diario, solo para ti</small><p>{preg}</p><span><Icono n="pluma" t={17} />Responder</span></button>
       {d > 0 && <p className="flojo cen">{d === 1 ? '1 reflexión guardada' : `${d} reflexiones guardadas`}, la última {hace(ult.creado)}. <button type="button" className="mas" onClick={() => ir('diario')}>Ver diario</button></p>}
-      <Seccion t="Historias empresariales" accion={<Mas onClick={() => ir('materia/historias')} />}><p className="flojo">{LEMA.historias}. Ninguna es una receta.</p><div className="cronicas">{por('historias').map((a, i) => <button key={a.id} type="button" onClick={() => ir(`articulo/${a.id}`)}><em>{i + 1}</em><span><b>{a.titulo}</b><small>{a.min} min{leido(a) && ', leída'}</small></span></button>)}</div></Seccion>
+      <Seccion t="Historias de emprendedores" accion={<Mas onClick={() => ir('materia/historias')} />}><p className="flojo">De marcas de ropa que empezaron con 18 años a gigantes que casi quiebran. Ninguna es una receta.</p><div className="cronicas">{por('historias').slice(-10).reverse().map((a, i) => <button key={a.id} type="button" onClick={() => ir(`articulo/${a.id}`)}><em>{i + 1}</em><span><b>{a.titulo}</b><small>{a.min} min{leido(a) && ', leída'}</small></span></button>)}</div></Seccion>
     </>
   );
 }

@@ -4,7 +4,7 @@ import { derivadas, totalesPub } from '../../data/calculos.js';
 import { CANALES, METRICAS_PUB } from '../../data/catalogo.js';
 import { cx, fechaCorta, fmt, hoy, ir, mesCorto, ultimosMeses } from '../../lib/util.js';
 import { Boton, Cabecera, Dato, Etiqueta, Menu, Progreso, Seccion, Segmentos, Tira, Vacio, useAvisos } from '../../ui/base.jsx';
-import { Barras, Lineas } from '../../ui/graficos.jsx';
+import { Barras, Columnas, Lineas } from '../../ui/graficos.jsx';
 import { Formulario } from '../../ui/formulario.jsx';
 import { Icono } from '../../ui/Icono.jsx';
 import { Relaciones, useBorrado } from '../comun/fichas.jsx';
@@ -53,6 +53,7 @@ export function Marketing({ n, s }) {
     <>
       {!canales.length ? <Vacio icono="megafono" t="¿Cómo llega la gente a este negocio?" accion={<Boton icono="mas" onClick={() => setForm(true)}>Añadir canal</Boton>}>Crea un canal por cada vía: TikTok, anuncios, SEO, email… Dentro puedes separar campañas y ver cuál funciona.</Vacio> : <>
         {regs.length > 0 && <div className="tar cuatro"><Dato l="Gastado" v={t.gasto || 0} u="€" /><Dato l="Clientes" v={t.clientes ?? null} /><Dato l="Por cliente" v={d.cpa?.v ?? null} u="€" /><Dato l="Retorno" v={roas?.v ?? null} u="x" /></div>}
+        {regs.length > 0 && <EvolucionPub canales={canales} regs={regs} />}
         <Seccion t="Canales"><div className="pila">{canales.map((c) => {
           const g = gs.find((x) => x.id === c.id); const nc = camps.filter((x) => x.canalId === c.id).length; const top = [['cpa', 'por cliente'], ['roas', 'de retorno'], ['conv', 'compra']].filter(([k]) => g?.d[k]).slice(0, 1).map(([k, l]) => [fmt(g.d[k].v, g.d[k].u), l])[0] || Object.keys(METRICAS_PUB).filter((k) => k !== 'gasto' && g?.t[k]).slice(-1).map((k) => [fmt(g.t[k], METRICAS_PUB[k].u, true), METRICAS_PUB[k].nombre.toLowerCase()])[0];
           return <button key={c.id} type="button" className="tar canal" onClick={() => ir(`canal/${c.id}`)}><div><h3>{c.nombre}</h3><small>{CANALES[c.clase].grupo}, {nc ? `${nc} ${nc === 1 ? 'campaña' : 'campañas'}` : 'sin campañas'}</small></div>{top ? <span><b>{top[0]}</b><small>{top[1]}</small></span> : <span><small>Sin datos</small></span>}<Icono n="sig" t={16} />{c.presupuesto > 0 && <div className="canal-p"><Progreso v={(g?.t.gasto || 0) / c.presupuesto} color={(g?.t.gasto || 0) > c.presupuesto ? 'var(--mal)' : undefined} /><small>{fmt(g?.t.gasto || 0, '€')} de {fmt(c.presupuesto, '€')}</small></div>}</button>;
@@ -107,4 +108,14 @@ export function Canal({ id }) {
       <Formulario abierto={form?.t === 'reg'} cerrar={() => setForm(null)} titulo={form?.item ? 'Editar resultados' : 'Apuntar resultados'} campos={campos} inicial={aForm(form?.item) || { fecha: hoy(), campanaId: sel?.id }} guardar={guardarReg} extra={() => form?.item && <Boton tono="ter" icono="papelera" onClick={() => { const r = form.item; setForm(null); quitar(uno(s, 'registro', r.id), { texto: 'Registro eliminado' }); }}>Eliminar este registro</Boton>} />
     </>
   );
+}
+
+// Cómo cambia cada mes lo que cuesta un cliente en cada canal, y lo gastado en total.
+function EvolucionPub({ canales, regs }) {
+  const meses = ultimosMeses(6); const [ver, setVer] = useState('cpa');
+  const de = (l, m) => totalesPub(l.filter((r) => r.fecha.startsWith(m)));
+  const conCpa = canales.map((c, i) => ({ c, i, p: meses.map((m) => { const t = de(regs.filter((r) => r.canalId === c.id), m); return t.gasto > 0 && t.clientes > 0 ? t.gasto / t.clientes : null; }) })).filter((x) => x.p.filter((v) => v !== null).length >= 2).slice(0, 4);
+  const tot = meses.map((m) => de(regs, m));
+  if (tot.filter((t) => Object.keys(t).length).length < 2) return null;
+  return <Seccion t="Evolución"><Segmentos ops={[['cpa', 'Por cliente'], ['gasto', 'Gasto'], ['clientes', 'Clientes']]} v={ver} on={setVer} /><div className="tar sep">{ver === 'cpa' ? (conCpa.length ? <Lineas key="cpa" titulo="Coste por cliente" x={meses.map(mesCorto)} series={conCpa.map(({ c, p }) => ({ nombre: c.nombre, puntos: p }))} u="€" /> : <p className="flojo">Hace falta gasto y clientes en al menos dos meses de un canal.</p>) : <Columnas key={ver} x={meses.map(mesCorto)} series={[{ nombre: ver === 'gasto' ? 'Gasto' : 'Clientes', puntos: tot.map((t) => t[ver] || 0) }]} u={ver === 'gasto' ? '€' : 'n'} alto={150} />}</div></Seccion>;
 }

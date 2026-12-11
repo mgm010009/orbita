@@ -29,7 +29,7 @@ export function crearMusica(tono) {
   return {
     iniciar() { c.resume(); salida.gain.setTargetAtTime(obj(), c.currentTime, 1.4); timer = setInterval(ciclo, 350); },
     avance(x) { p = x; }, volumen(v) { vol = v; salida.gain.setTargetAtTime(obj(), c.currentTime, 0.4); }, pausa() { c.suspend(); }, sigue() { c.resume(); },
-    cerrar() { vivo = false; clearInterval(timer); if (c.state === 'running') { salida.gain.setTargetAtTime(0, c.currentTime, 0.6); setTimeout(() => c.close(), 2600); } else c.close(); },
+    cerrar() { vivo = false; clearInterval(timer); if (c.state === 'closed') return; if (c.state === 'running') { salida.gain.setTargetAtTime(0, c.currentTime, 0.6); setTimeout(() => c.state !== 'closed' && c.close().catch(() => {}), 2600); } else c.close().catch(() => {}); },
   };
 }
 

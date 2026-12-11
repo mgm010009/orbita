@@ -49,6 +49,17 @@ for (const [k, lista] of Object.entries(PLAN_MODELOS)) {
 
 test('los minicursos enlazan artículos que existen', async () => {
   const { CURSOS } = await import('../src/content/cursos.js');
-  const mal = CURSOS.flatMap((c) => c.modulos.flatMap((m) => m.articulos.filter((a) => !todos.has(a)).map((a) => `${c.id}: ${a}`)));
+  const { readdirSync } = await import('node:fs'); const pr = new Set(); for (const f of readdirSync(new URL('../src/content/practica/', import.meta.url))) { const x = await import(new URL(`../src/content/practica/${f}`, import.meta.url)); [...x.TESTS, ...x.CASOS].forEach((y) => pr.add(y.id)); }
+  const mal = CURSOS.flatMap((c) => c.modulos.flatMap((m) => [...m.articulos.filter((a) => !todos.has(a)), ...(m.practica || []).filter((p) => !pr.has(p))].map((a) => `${c.id}: ${a}`)));
+  assert.deepEqual(mal, []);
+});
+
+test('práctica: tests y casos', async () => {
+  const { validarPractica } = await import('../src/content/formato.js');
+  const { readdirSync } = await import('node:fs');
+  const dir = new URL('../src/content/practica/', import.meta.url); const vistos = new Set(); const mal = [];
+  for (const f of (await import('node:fs')).existsSync(dir) ? readdirSync(dir) : []) {
+    const m = await import(new URL(f, dir)); for (const x of [...(m.TESTS || []), ...(m.CASOS || [])]) { if (vistos.has(x.id)) mal.push(`${x.id}: repetido`); vistos.add(x.id); for (const e of validarPractica(x)) mal.push(`${f} ${x.id}: ${e}`); }
+  }
   assert.deepEqual(mal, []);
 });

@@ -286,4 +286,102 @@ export default [
       ['aplica', ['Busca la última queja repetida y pregunta «¿por qué?» hasta dar con una causa que puedas tocar.', 'Elige un cambio, el número que debería mover y la fecha en que lo mirarás.', 'Guarda una lista con lo probado y el resultado: evita repetir fracasos dentro de un año.']],
     ],
   },
+  {
+    id: 'sops-delegar', titulo: 'Delegar con un SOP: del «hazlo como yo» a una lista comprobable', materia: 'gestion', nivel: 3, min: 5,
+    entrada: 'Delegar falla cuando el trabajo vive en tu cabeza. Un procedimiento escrito, con criterio de terminado y ejemplos, permite que otra persona lo saque igual de bien y que sepas cuánta autonomía darle.',
+    bloques: [
+      ['p', 'Un **SOP** (procedimiento operativo estándar) es la receta de una tarea repetida: pasos, herramientas, ejemplos y cómo saber que está bien hecha. Sin él, delegar es pedir que adivinen y luego rehacer. Con él, puedes comprobar si sale bien sin estar encima.'],
+      ['linea', { titulo: 'Tus horas a la semana en una tarea de 6 horas que delegas (ejemplo imaginario)', unidad: 'h', x: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'], series: [
+        { nombre: 'Sin delegar', puntos: [6, 6, 6, 6, 6, 6, 6, 6] },
+        { nombre: 'Delegando con SOP', puntos: [8, 5, 3, 2, 1.5, 1, 1, 1] },
+        { nombre: 'Delegando sin SOP', puntos: [7, 6, 5, 5, 4.5, 4.5, 4, 4] },
+      ] }],
+      ['p', 'La primera semana cuesta **más** que hacerlo tú: escribir, explicar, revisar. Con SOP, la revisión baja pronto a una hora y en la tercera semana ya has recuperado las horas invertidas. Sin él, te quedas meses corrigiendo de memoria.'],
+      ['h', 'Cómo se escribe uno que funcione'],
+      ['pasos', [
+        ['Grábate haciéndolo', 'Una vez, explicando en voz alta lo que haces y por qué. Es el borrador más rápido.'],
+        ['Conviértelo en pasos', 'Con verbos y en orden: «abre», «copia», «comprueba». Añade capturas.'],
+        ['Define terminado', 'Qué debe cumplir el resultado: «factura con número, fecha y enviada antes de las 18:00».'],
+        ['Añade ejemplos', 'Uno bueno, uno malo y los casos raros que ya conoces.'],
+        ['Que lo pruebe otra persona', 'Lo hace sola; cada pregunta que te haga es un hueco del SOP.'],
+      ]],
+      ['capas', [
+        ['Nivel 4: decide y luego informa', 'Para tareas con SOP probado y errores baratos.'],
+        ['Nivel 3: decide y avisa antes de hacerlo', 'Cuando su criterio ya se parece al tuyo.'],
+        ['Nivel 2: propone y tú decides', 'Primeras semanas, o tareas con dinero de por medio.'],
+        ['Nivel 1: sigue el SOP al pie de la letra', 'Arranque. Ante cualquier duda, pregunta.'],
+      ]],
+      ['mito', 'Nadie lo hará tan bien como yo, así que no compensa delegar.', 'Quizá al principio salga al 85 %. Si con un SOP sube al 95 % y te libera cinco horas a la semana para vender, el negocio gana. Cuida que el criterio de terminado recoja lo que de verdad le importa al cliente.'],
+      ['quiz', 'Delegas la atención de correos y cada día te llegan 6 preguntas de quien la lleva. ¿Qué haces?', ['Volver a hacerlo tú, que tardas menos', 'Añadir cada respuesta al SOP y contar en una semana cuántas preguntas quedan', 'Pedirle que pregunte menos'], 1, 'Cada pregunta es un hueco del procedimiento. Si lo rellenas, no volverá. El número de preguntas por semana es un buen indicador de lo completo que está el SOP.'],
+      ['aplica', ['Elige la tarea repetida que más horas te quita y menos criterio especial necesita.', 'Grábate haciéndola y conviértelo en pasos con un criterio de terminado.', 'Delégala en nivel 1 y apunta cada pregunta durante dos semanas.', 'Sube un nivel de autonomía tras una semana sin errores importantes.']],
+    ],
+  },
+  {
+    id: 'okr-semanales', titulo: 'OKR en un negocio pequeño: un objetivo, tres números, revisión cada lunes', materia: 'gestion', nivel: 3, min: 5,
+    entrada: 'Una meta trimestral sirve si cada semana sabes si vas en línea. Basta con un objetivo claro, pocos resultados medibles y diez minutos de revisión.',
+    bloques: [
+      ['p', '**OKR** significa objetivos y resultados clave. El **objetivo** dice adónde quieres ir, con palabras: «que los clientes repitan». Los **resultados clave** son 2-3 números que demuestran que llegaste: «recompra a 90 días del 18 % al 25 %». Lo que no se puede medir no es un resultado clave; es una tarea.'],
+      ['comparar', {
+        a: { t: 'Resultado clave mal escrito', items: ['Lanzar el programa de fidelización', 'Mejorar la web', 'Publicar más en redes'] },
+        b: { t: 'Bien escrito', items: ['Recompra a 90 días del 18 % al 25 %', 'Conversión de la ficha del 1,8 % al 2,4 %', 'De 40 a 100 contactos nuevos al mes desde redes'] },
+      }],
+      ['linea', { titulo: 'Clientes que repiten (%): línea al objetivo y realidad, semana a semana', unidad: '%', x: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12'], series: [
+        { nombre: 'Línea al objetivo', puntos: [18.6, 19.2, 19.8, 20.3, 20.9, 21.5, 22.1, 22.7, 23.3, 23.8, 24.4, 25] },
+        { nombre: 'Real', puntos: [18, 18.4, 18.9, 19.1, 19.5, 19.6, 20.6, 21.8, 22.9, 23.5, 24.1, 24.6] },
+      ] }],
+      ['p', 'En este ejemplo imaginario, en la semana 6 la realidad va casi 2 puntos por debajo de la línea. Ese es el momento útil: quedan seis semanas para cambiar algo. En la 7 se añade un correo de reposición y la curva se endereza. Sin revisión semanal, lo habrías visto en la semana 12.'],
+      ['calc', {
+        titulo: '¿Vas en línea con tu resultado clave?',
+        vars: [
+          { id: 'i', nombre: 'Valor al empezar', min: 0, max: 1000, paso: 0.5, valor: 18, unidad: 'n' },
+          { id: 'o', nombre: 'Objetivo al final', min: 0, max: 1000, paso: 0.5, valor: 25, unidad: 'n' },
+          { id: 's', nombre: 'Semanas del periodo', min: 4, max: 26, paso: 1, valor: 12, unidad: 'n' },
+          { id: 'w', nombre: 'Semana actual', min: 1, max: 26, paso: 1, valor: 6, unidad: 'n' },
+          { id: 'r', nombre: 'Valor real hoy', min: 0, max: 1000, paso: 0.1, valor: 19.6, unidad: 'n' },
+        ],
+        salidas: [
+          { nombre: 'Deberías ir por', formula: 'i+(o-i)*min(w,s)/s', unidad: 'n' },
+          { nombre: 'Diferencia con la línea', formula: 'r-(i+(o-i)*min(w,s)/s)', unidad: 'n', destacado: true },
+          { nombre: 'Avance necesario por semana desde hoy', formula: 'if(s>w,(o-r)/(s-w),0)', unidad: 'n' },
+        ],
+        nota: 'Supone un avance en línea recta. Muchos resultados avanzan a saltos: úsalo para hacerte preguntas, no para castigarte.',
+      }],
+      ['pasos', [
+        ['Lunes, diez minutos', 'Apunta el valor de cada resultado clave junto a su línea.'],
+        ['Semáforo', 'Verde si vas en línea; ámbar si vas algo por debajo; rojo si no llegas ni acelerando.'],
+        ['Una acción por cada rojo', 'Qué cambias esta semana para mover ese número.'],
+        ['Final del trimestre', 'Puntúa de 0 a 1, apunta qué aprendiste y fija los siguientes.'],
+      ]],
+      ['quiz', 'Acabas el trimestre con un 0,7 en tu resultado clave más ambicioso. ¿Cómo lo lees?', ['Como un fracaso: no llegaste', 'Bien, si era ambicioso a propósito: importa qué aprendiste y qué repetirás', 'Hay que bajar siempre los objetivos'], 1, 'Muchos equipos que usan OKR ponen metas que estiran y dan por bueno un 0,7. Si siempre sacas 1, apuntas bajo; si siempre sacas 0,3, el objetivo no era realista o no lo trabajaste.'],
+      ['aplica', ['Escribe un solo objetivo para este trimestre.', 'Ponle 2-3 resultados clave con valor de partida y valor final.', 'Calcula la línea semanal de cada uno y apúntala en una hoja.', 'Reserva diez minutos cada lunes para el semáforo y una acción por cada rojo.']],
+    ],
+  },
+  {
+    id: 'capacidad-ocupacion', titulo: 'Capacidad: por qué al 95 % de ocupación todo llega tarde', materia: 'gestion', nivel: 3, min: 5,
+    entrada: 'Planificar al 100 % parece eficiente. Pero cuando los encargos llegan de forma irregular, las esperas se disparan por encima del 80 %.',
+    bloques: [
+      ['p', 'La **ocupación** es la parte de tu capacidad que ya está comprometida. Si los encargos llegaran en fila perfecta, podrías ir al 100 %. Pero llegan a golpes y unos tardan más que otros. Por eso, cerca del lleno, cada encargo nuevo espera detrás de una cola que no deja de crecer.'],
+      ['linea', { titulo: 'Días de espera de un encargo de 1 día según la ocupación (modelo de colas sencillo)', unidad: 'días', x: ['50 %', '60 %', '70 %', '80 %', '90 %', '95 %'], series: [{ nombre: 'Espera antes de empezar', puntos: [1, 1.5, 2.3, 4, 9, 19] }] }],
+      ['p', 'Según este modelo teórico, al 80 % un encargo de un día espera 4 días a que lo empieces. Al 90 %, 9. Al 95 %, **19**. Pasar de 80 a 95 % solo añade un 19 % de trabajo, pero multiplica la espera casi por cinco. Las cifras reales varían; la forma de la curva es la lección.'],
+      ['calc', {
+        titulo: 'Espera según tu ocupación',
+        vars: [
+          { id: 'd', nombre: 'Duración media de un encargo', min: 0.5, max: 20, paso: 0.5, valor: 1, unidad: 'días' },
+          { id: 'e', nombre: 'Encargos que entran a la semana', min: 0.5, max: 50, paso: 0.5, valor: 4, unidad: 'n' },
+          { id: 'c', nombre: 'Encargos que puedes terminar a la semana', min: 1, max: 50, paso: 0.5, valor: 5, unidad: 'n' },
+        ],
+        salidas: [
+          { nombre: 'Ocupación', formula: 'min(100,e/c*100)', unidad: '%' },
+          { nombre: 'Espera media antes de empezar', formula: 'if(e<c,d*(e/c)/(1-e/c),0)', unidad: 'días', destacado: true },
+          { nombre: 'Plazo total que ve el cliente', formula: 'if(e<c,d*(e/c)/(1-e/c)+d,0)', unidad: 'días' },
+        ],
+        nota: 'Modelo teórico con llegadas al azar. Si entra tanto o más de lo que puedes sacar, la cola crece sin fin y aquí sale 0: no hay plazo estable posible.',
+      }],
+      ['ejemplo', 'Un estudio de diseño imaginario', 'Termina 5 encargos a la semana y le entran 4. Va al 80 % y entrega en unos 5 días. Acepta un cliente nuevo que añade medio encargo semanal: ocupación del 90 % y plazo de unos 10 días. Nadie trabaja más horas, pero los clientes de siempre empiezan a quejarse del retraso.'],
+      ['h', 'Qué hacer con este dato'],
+      ['lista', ['Como orientación, planifica al 75-85 % y deja el resto para urgencias y lo que se alarga.', 'Si los plazos se disparan, mira la ocupación antes de culpar a la organización.', 'Reduce la irregularidad: encargos de tamaño parecido y entradas en días fijos acortan la cola sin trabajar más.', 'Si vives por encima del 85 %, toca subir precios, decir que no o ampliar capacidad.']],
+      ['quiz', 'Tus entregas pasan de 5 a 12 días sin que haya entrado mucho más trabajo. ¿Qué es lo más probable?', ['Que trabajas más despacio', 'Que vas muy cerca del lleno y un poco más de carga dispara la espera', 'Que los clientes piden cosas más difíciles'], 1, 'Cerca del 90 %, un aumento pequeño de carga alarga mucho la cola. Antes de buscar culpables, calcula tu ocupación. Liberar un 10 % de capacidad puede devolver los plazos a la mitad.'],
+      ['aplica', ['Cuenta los encargos que entraron y los que terminaste cada semana del último trimestre.', 'Calcula tu ocupación media y compárala con tus plazos reales.', 'Fija un tope de ocupación y, al llegar a él, da fecha de inicio en vez de aceptar sin más.', 'Concentra la entrada de encargos en días fijos para reducir los picos.']],
+    ],
+  },
 ];

@@ -438,4 +438,98 @@ export default [
     ],
     refs: [{ t: 'Ayuda de YouTube: momentos clave de la retención de la audiencia', url: 'https://support.google.com/youtube/answer/9314415?hl=en&co=GENIE.Platform%3DDesktop', fecha: '2026-12-10' }],
   },
+  {
+    id: 'pilares-contenido', titulo: 'Pilares de contenido: tres temas, cada uno con un trabajo distinto', materia: 'creadores', nivel: 3, min: 5,
+    entrada: 'Publicar de todo un poco dispersa a tu audiencia. Repartir el contenido en pocos pilares, cada uno con su objetivo, hace que el calendario se escriba solo y que se pueda medir.',
+    bloques: [
+      ['p', 'Un **pilar** es un tema fijo al que vuelves una y otra vez. Lo útil no es el tema, sino darle un **trabajo**: unos pilares atraen gente nueva, otros crean confianza y otros llevan a comprar. Si todo atrae y nada vende, o al revés, se nota en los números.'],
+      ['capas', [
+        ['Atraer', 'Temas amplios que comparte mucha gente. Se miden por alcance y seguidores nuevos.'],
+        ['Confianza', 'Tu método, casos, errores. Se miden por guardados, respuestas y tiempo de visualización.'],
+        ['Convertir', 'Lo que vendes, en acción: demostraciones, resultados, preguntas frecuentes. Se miden por clics y ventas.'],
+      ]],
+      ['reparto', { titulo: 'Reparto de 12 piezas al mes en una cuenta de cocina imaginaria', unidad: 'n', partes: [['Recetas de 15 min (atraer)', 6], ['Errores comunes (confianza)', 4], ['Su curso (convertir)', 2]] }],
+      ['h', 'Mide cada pilar por su trabajo'],
+      ['matriz', {
+        x: ['Poco alcance', 'Mucho alcance'], y: ['Pocas ventas', 'Muchas ventas'],
+        puntos: [
+          { t: 'Recetas rápidas', x: 85, y: 20, d: 'Trae mucha gente nueva y casi no vende. Bien: ese es su trabajo.' },
+          { t: 'Demostraciones del curso', x: 20, y: 80, d: 'Lo ve poca gente, pero vende. No lo juzgues por visualizaciones.' },
+          { t: 'Errores comunes', x: 55, y: 52, d: 'Término medio: convierte a quien llegó por las recetas en alguien que confía.' },
+          { t: 'Opinar de famosos', x: 15, y: 15, d: 'Poco alcance y ninguna venta en esta cuenta. Fuera del calendario.' },
+        ],
+      }],
+      ['p', 'Con cada pilar en su sitio, una receta que no vende no es un fracaso, y una demostración con pocas visitas tampoco. El fracaso es un pilar que **no cumple su propio trabajo** durante varias semanas seguidas.'],
+      ['ejemplo', 'Cómo se rellena el calendario', 'Imagina tres publicaciones por semana. Lunes, una receta (atraer). Miércoles, un error común y cómo evitarlo (confianza). Viernes, alternando: otra receta o una demostración del curso (convertir). Ya no decides cada día de qué hablar, solo qué receta o qué error toca.'],
+      ['quiz', 'Tus piezas del pilar «convertir» tienen la mitad de visualizaciones que el resto. ¿Qué haces?', ['Quitarlas: lastran la cuenta', 'Mirar si generan clics y ventas; si es así, cumplen su trabajo', 'Convertirlas en piezas de tendencias'], 1, 'Es normal que lo que vende llegue a menos gente: le habla a quien ya está cerca de comprar. Júzgalo por clics y ventas. Si tampoco vende, revisa la oferta o cómo la presentas, no el alcance.'],
+      ['aplica', ['Revisa tus últimas 30 piezas y agrúpalas por temas.', 'Quédate con tres pilares y dale a cada uno un trabajo y un número que lo mida.', 'Fija un reparto semanal y respétalo durante un mes.', 'Al final del mes, juzga cada pilar solo por su número.']],
+    ],
+  },
+  {
+    id: 'reutilizar-contenido', titulo: 'Una pieza grande, diez pequeñas: reutilizar con sistema', materia: 'creadores', nivel: 3, min: 4,
+    entrada: 'Crear cada publicación desde cero es lo que más horas come. Partir de una pieza larga y sacar de ella formatos cortos multiplica lo publicado sin multiplicar el trabajo.',
+    bloques: [
+      ['p', '**Reutilizar** no es pegar el mismo vídeo en todas las redes. Es partir de una pieza central (un vídeo largo, un episodio, un artículo) y sacar de ella piezas adaptadas a cada formato: clips, carruseles, un correo, citas. La idea se piensa una vez y se publica muchas.'],
+      ['flujo', [
+        ['Pieza central', 'Un vídeo o artículo de 10-20 minutos con 3-5 ideas claras. Aquí está el trabajo de pensar.'],
+        ['Recorte', 'Marca los momentos con una idea completa en menos de 60 segundos.'],
+        ['Adaptación', 'Cada clip con su propio gancho, subtítulos y formato vertical.'],
+        ['Texto', 'Las mismas ideas en un carrusel, un hilo o un correo a tu lista.'],
+        ['Calendario', 'Repartido en dos semanas, no todo el mismo día.'],
+      ]],
+      ['calc', {
+        titulo: 'Horas por pieza publicada',
+        vars: [
+          { id: 'hc', nombre: 'Horas de la pieza central', min: 1, max: 40, paso: 1, valor: 8, unidad: 'h' },
+          { id: 'nd', nombre: 'Piezas derivadas', min: 0, max: 20, paso: 1, valor: 8, unidad: 'n' },
+          { id: 'hd', nombre: 'Horas por pieza derivada', min: 0, max: 5, paso: 0.25, valor: 0.75, unidad: 'h' },
+          { id: 'hs', nombre: 'Horas de una pieza hecha desde cero', min: 0.5, max: 10, paso: 0.5, valor: 3, unidad: 'h' },
+        ],
+        salidas: [
+          { nombre: 'Horas en total reutilizando', formula: 'hc+nd*hd', unidad: 'h' },
+          { nombre: 'Horas por pieza publicada', formula: '(hc+nd*hd)/(1+nd)', unidad: 'h', destacado: true },
+          { nombre: 'Horas si todas fueran desde cero', formula: '(1+nd)*hs', unidad: 'h' },
+        ],
+        nota: 'Las derivadas solo salen baratas si la pieza central tiene ideas que se sostienen solas. Una pieza central floja da diez clips flojos.',
+      }],
+      ['h', 'Qué funciona al recortar'],
+      ['lista', ['Cada clip se entiende sin haber visto el original: empieza por la idea, no por «como decía antes».', 'Reescribe el gancho para cada formato; el arranque del vídeo largo rara vez sirve.', 'Mira qué derivada funcionó mejor: esa idea merece otra pieza central.', 'Recupera piezas de hace meses: tu audiencia nueva no las ha visto.']],
+      ['mito', 'Si publico lo mismo en varios sitios, mi audiencia se cansará.', 'Lo normal es que tu audiencia no vea todo lo que publicas, y menos en todas las redes. Repetir una buena idea en otro formato y otro momento llega a gente distinta. Te cansarás antes tú que ellos.'],
+      ['quiz', 'Haces un vídeo largo en 10 horas y sacas 9 clips de media hora cada uno. ¿Cuántas horas te cuesta cada pieza publicada?', ['1,45 horas', '10 horas', '4,5 horas'], 0, '10 + 9 × 0,5 = 14,5 horas para 10 piezas: 1,45 horas cada una. Si un clip desde cero te lleva 3 horas, harías las 10 en 30: ahorras más de la mitad del tiempo.'],
+      ['aplica', ['Elige tu mejor pieza de los últimos seis meses y apunta sus cinco ideas principales.', 'Saca de ella cinco piezas cortas y prográmalas en dos semanas.', 'Apunta las horas que te llevó y compáralas con hacerlas desde cero.', 'Repite con una pieza central nueva cada dos o cuatro semanas.']],
+    ],
+  },
+  {
+    id: 'ingresos-por-mil', titulo: 'Ingresos por cada 1.000 seguidores: compara tus vías con la misma vara', materia: 'creadores', nivel: 3, min: 5,
+    entrada: 'Anuncios, patrocinios, afiliación y producto propio rinden muy distinto. Pasarlos todos a euros por cada mil personas deja ver dónde poner el esfuerzo.',
+    bloques: [
+      ['p', 'Cada vía de ingresos se mide con su propia cifra: lo que paga la plataforma por mil visualizaciones, el precio de una mención, las comisiones… Así no se pueden comparar. Una forma sencilla es calcular cuánto deja cada una **al mes por cada 1.000 personas** de tu audiencia activa.'],
+      ['calc', {
+        titulo: 'Euros al mes por cada 1.000 seguidores activos',
+        vars: [
+          { id: 's', nombre: 'Seguidores activos', min: 1000, max: 500000, paso: 1000, valor: 20000, unidad: 'n' },
+          { id: 'c', nombre: 'Compran tu producto cada mes', min: 0, max: 5, paso: 0.05, valor: 0.3, unidad: '%' },
+          { id: 'p', nombre: 'Margen de tu producto', min: 5, max: 1000, paso: 5, valor: 40, unidad: '€' },
+          { id: 'a', nombre: 'Afiliación al mes', min: 0, max: 20000, paso: 50, valor: 300, unidad: '€' },
+          { id: 'pt', nombre: 'Patrocinios al mes', min: 0, max: 50000, paso: 100, valor: 800, unidad: '€' },
+        ],
+        salidas: [
+          { nombre: 'Producto propio, por 1.000', formula: 'c/100*1000*p', unidad: '€' },
+          { nombre: 'Afiliación, por 1.000', formula: 'a/s*1000', unidad: '€' },
+          { nombre: 'Patrocinios, por 1.000', formula: 'pt/s*1000', unidad: '€' },
+          { nombre: 'Total al mes', formula: 's*c/100*p+a+pt', unidad: '€', destacado: true },
+        ],
+        nota: 'Usa seguidores activos (quien ve o abre con regularidad), no el total. En el producto es margen; en el resto, ingreso bruto: resta comisiones y horas si quieres afinar.',
+      }],
+      ['barras', { titulo: 'Euros al mes por cada 1.000 seguidores activos, con los valores de la calculadora', unidad: '€', datos: [['Producto propio', 120], ['Patrocinios', 40], ['Afiliación', 15]] }],
+      ['p', 'En este ejemplo inventado, que 3 de cada 1.000 compren un producto propio rinde el triple que los patrocinios. No siempre es así: un producto propio hay que crearlo, atenderlo y venderlo. Pero la cuenta te dice cuánto vale cada mejora en cada vía.'],
+      ['h', 'Pon también las horas'],
+      ['comparar', {
+        a: { t: 'Patrocinios', items: ['Ingreso rápido y sin stock', 'Depende de que te elijan las marcas', 'Horas en negociar y preparar cada mención'] },
+        b: { t: 'Producto propio', items: ['Meses de trabajo antes del primer euro', 'Depende de tu audiencia, no de terceros', 'Cada mejora de conversión rinde mes tras mes'] },
+      }],
+      ['quiz', 'Tienes 50.000 seguidores activos. Una marca te ofrece 1.000 € al mes por una mención. Tu curso, de 100 € de margen, lo compra el 0,1 % cada mes. ¿Qué rinde más por cada 1.000 seguidores?', ['La mención: 20 € por cada 1.000', 'El curso: 100 € por cada 1.000', 'Lo mismo'], 1, 'Curso: el 0,1 % de 1.000 es 1 venta × 100 € = 100 €. Mención: 1.000 € ÷ 50 = 20 € por cada 1.000. Las dos se pueden sumar; la cuenta te dice dónde rinde más tu siguiente hora.'],
+      ['aplica', ['Suma lo que te dejó cada vía de ingresos en los últimos tres meses.', 'Divide cada cifra entre tus seguidores activos y multiplícala por 1.000.', 'Apunta al lado las horas que te llevó cada vía.', 'Dedica la próxima mejora a la vía que más deja por hora, no por seguidor.']],
+    ],
+  },
 ];

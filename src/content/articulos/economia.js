@@ -501,4 +501,101 @@ export default [
       ['aplica', ['Haz una tabla de seis meses con tres columnas: flojo, esperado y bueno.', 'Marca en rojo tus dos suposiciones más dudosas y busca cómo comprobarlas este mes.', 'Compara previsión y realidad el primer día de cada mes, diez minutos.']],
     ],
   },
+  {
+    id: 'sensibilidad', titulo: 'Sensibilidad: descubre qué número decide tu beneficio', materia: 'economia', nivel: 3, min: 5,
+    entrada: 'Antes de discutir un plan, mueve cada suposición un 10 % y mira cuánto cambia el resultado. Así sabes qué vigilar y qué apenas importa.',
+    bloques: [
+      ['p', 'Un plan descansa en suposiciones: precio, unidades, coste por unidad, gastos fijos. No todas pesan igual. El **análisis de sensibilidad** cambia una sola cada vez, por ejemplo un 10 %, y apunta cuánto se mueve el beneficio. Las que más lo mueven merecen tu tiempo.'],
+      ['ejemplo', 'Un taller de cerámica imaginario', 'Vende 1.000 piezas al mes a 30 €. Cada pieza le cuesta 12 € entre material y horno, y tiene 14.000 € de gastos fijos. Beneficio: 30.000 − 12.000 − 14.000 = **4.000 €** al mes.'],
+      ['barras', { titulo: 'Cuánto baja el beneficio de 4.000 € si cada número empeora un 10 %', unidad: '€', datos: [['Precio un 10 % menor', 3000], ['Unidades un 10 % menos', 1800], ['Gastos fijos un 10 % más', 1400], ['Coste por pieza un 10 % más', 1200]] }],
+      ['p', 'Un 10 % menos de precio se come **tres cuartas partes** del beneficio; un 10 % menos de unidades, casi la mitad. Este taller debería defender su precio antes que nada, y no gastar una semana en arañar un 2 % al proveedor de arcilla.'],
+      ['calc', {
+        titulo: 'Sensibilidad de tu beneficio',
+        vars: [
+          { id: 'p', nombre: 'Precio', min: 1, max: 500, paso: 1, valor: 30, unidad: '€' },
+          { id: 'q', nombre: 'Unidades al mes', min: 10, max: 10000, paso: 10, valor: 1000, unidad: 'n' },
+          { id: 'c', nombre: 'Coste variable por unidad', min: 0, max: 400, paso: 1, valor: 12, unidad: '€' },
+          { id: 'f', nombre: 'Gastos fijos al mes', min: 0, max: 100000, paso: 500, valor: 14000, unidad: '€' },
+        ],
+        salidas: [
+          { nombre: 'Beneficio al mes', formula: 'p*q-c*q-f', unidad: '€', destacado: true },
+          { nombre: 'Si el precio baja un 10 %', formula: '0.9*p*q-c*q-f', unidad: '€' },
+          { nombre: 'Si las unidades bajan un 10 %', formula: '0.9*q*(p-c)-f', unidad: '€' },
+          { nombre: 'Si el coste variable sube un 10 %', formula: 'p*q-1.1*c*q-f', unidad: '€' },
+        ],
+        nota: 'Cambia un número hasta que el beneficio llegue a 0: esa es la equivocación que aguanta tu plan en esa variable.',
+      }],
+      ['h', 'De la sensibilidad al umbral'],
+      ['p', 'Da un paso más: ¿cuánto puede empeorar cada número antes de perder dinero? En el taller, el precio aguanta hasta 26 € (un 13 % menos) y las unidades, hasta unas 778 (un 22 % menos). Si sabes que con descuentos tu precio real puede caer un 15 %, el plan no se sostiene, por bonito que salga el caso esperado.'],
+      ['quiz', '¿Qué suposición conviene comprobar primero antes de lanzar el plan del taller?', ['El coste del material, que es el gasto que más se ve', 'El precio que de verdad pagarán, descuentos incluidos', 'Los gastos fijos, que son seguros'], 1, 'Es la variable que más mueve el beneficio: un 10 % menos se lleva el 75 %. Pregunta a clientes reales, mira cuánto descuentas en la práctica y cuánto se cobra por algo parecido.'],
+      ['aplica', ['Escribe tu beneficio mensual previsto como precio × unidades − coste variable − fijos.', 'Empeora cada número un 10 %, de uno en uno, y ordénalos por cuánto baja el beneficio.', 'Para los dos que más pesan, calcula el valor con el que el beneficio llega a cero.', 'Dedica la próxima semana a reducir la duda sobre el número uno.']],
+    ],
+  },
+  {
+    id: 'apalancamiento-operativo', titulo: 'Apalancamiento operativo: más ventas, mucho más beneficio (y al revés)', materia: 'economia', nivel: 3, min: 5,
+    entrada: 'Cuantos más gastos fijos tienes, más se amplifica cualquier cambio en las ventas. Es una ventaja al crecer y un peligro al caer.',
+    bloques: [
+      ['p', 'El **apalancamiento operativo** mide cuánto se mueve el beneficio cuando se mueven las ventas. Se calcula dividiendo el **margen de contribución** (ventas menos costes variables) entre el beneficio. Si sale 4, un 10 % más de ventas da un 40 % más de beneficio; y un 10 % menos, un 40 % menos.'],
+      ['comparar', {
+        a: { t: 'Pocos gastos fijos', items: ['Ejemplo: reventa a comisión, sin local', 'Cada venta deja poco margen', 'Las caídas duelen poco', 'Crecer no dispara el beneficio'] },
+        b: { t: 'Muchos gastos fijos', items: ['Ejemplo: gimnasio con local y plantilla', 'Cada venta extra deja casi todo', 'Una caída del 20 % puede comerse casi todo', 'Llenarlo multiplica el beneficio'] },
+      }],
+      ['linea', { titulo: 'Beneficio al mes según cuánto cambian las ventas (dos negocios imaginarios)', unidad: '€', x: ['−20 %', '−10 %', 'Igual', '+10 %', '+20 %'], series: [
+        { nombre: 'Pocos fijos', puntos: [2200, 2600, 3000, 3400, 3800] },
+        { nombre: 'Muchos fijos', puntos: [600, 1800, 3000, 4200, 5400] },
+      ] }],
+      ['p', 'Los dos venden 20.000 € y ganan 3.000 € al mes. El primero tiene costes variables del 80 % y 1.000 € de fijos; el segundo, del 40 % y 9.000 € de fijos. Con un 20 % más de ventas, el segundo gana 5.400 € y el primero 3.800 €. Con un 20 % menos, el segundo baja a 600 € y el primero aguanta en 2.200 €.'],
+      ['calc', {
+        titulo: 'Apalancamiento de tu negocio',
+        vars: [
+          { id: 'v', nombre: 'Ventas al mes', min: 1000, max: 200000, paso: 1000, valor: 20000, unidad: '€' },
+          { id: 'cv', nombre: 'Costes variables sobre ventas', min: 0, max: 95, paso: 5, valor: 40, unidad: '%' },
+          { id: 'f', nombre: 'Gastos fijos al mes', min: 0, max: 150000, paso: 500, valor: 9000, unidad: '€' },
+          { id: 'x', nombre: 'Cambio en ventas', min: -50, max: 50, paso: 5, valor: 10, unidad: '%' },
+        ],
+        salidas: [
+          { nombre: 'Beneficio actual', formula: 'v*(1-cv/100)-f', unidad: '€' },
+          { nombre: 'Apalancamiento', formula: 'if(v*(1-cv/100)-f>0,v*(1-cv/100)/(v*(1-cv/100)-f),0)', unidad: 'x', destacado: true },
+          { nombre: 'Beneficio tras el cambio', formula: 'v*(1+x/100)*(1-cv/100)-f', unidad: '€' },
+          { nombre: 'Cambio en el beneficio', formula: 'if(v*(1-cv/100)-f>0,x*v*(1-cv/100)/(v*(1-cv/100)-f),0)', unidad: '%' },
+        ],
+        nota: 'Si hoy no hay beneficio, el apalancamiento no tiene sentido y sale 0. Vale para cambios moderados: con saltos grandes, los gastos fijos también acaban cambiando.',
+      }],
+      ['clave', 'Comprometer gastos fijos es apostar a que las ventas subirán. Si tus ventas son irregulares, convierte fijos en variables: comisiones, alquiler por uso, colaboraciones por proyecto.'],
+      ['quiz', 'Tu apalancamiento es 5 y prevés que el próximo trimestre las ventas caigan un 15 %. ¿Qué pasa con el beneficio?', ['Baja un 15 %', 'Baja un 75 %', 'Baja un 5 %'], 1, '5 × 15 % = 75 %. Si ganabas 4.000 € al mes, pasarías a unos 1.000 €. Con un apalancamiento así, una caída del 20 % ya da pérdidas: prepara los recortes antes de que llegue.'],
+      ['aplica', ['Calcula tu margen de contribución mensual y divídelo entre tu beneficio.', 'Multiplica el resultado por la peor caída trimestral de ventas que hayas tenido.', 'Si eso se come más de la mitad del beneficio, busca un gasto fijo que puedas volver variable.', 'Antes de firmar un gasto fijo nuevo, recalcula el apalancamiento con él dentro.']],
+    ],
+  },
+  {
+    id: 'pronto-pago', titulo: 'Descuento por pronto pago: un 2 % que puede costar más que un préstamo', materia: 'economia', nivel: 3, min: 4,
+    entrada: 'Ofrecer o aceptar un descuento por pagar antes es pedir o dar dinero prestado unos días. Pasado a interés anual, se ve enseguida si compensa.',
+    bloques: [
+      ['p', 'Imagina que un cliente te debe 10.000 € a 60 días y te propone pagarte hoy si le haces un 2 %. Parece poco. Pero pagas 200 € por tener 9.800 € **60 días antes**. Pasado a un año, es un interés de un **12,4 %**.'],
+      ['clave', 'La cuenta: descuento ÷ (100 − descuento) × 365 ÷ días que se adelanta el pago. Compárala con lo que te costaría financiarte de otra forma, como una póliza de crédito.'],
+      ['barras', { titulo: 'Interés anual de un descuento del 2 % según los días que se adelanta el pago', unidad: '%', datos: [['10 días', 74.5], ['20 días', 37.2], ['30 días', 24.8], ['60 días', 12.4], ['90 días', 8.3]] }],
+      ['p', 'El mismo 2 % es carísimo si adelanta pocos días y razonable si adelanta tres meses. Por eso un «2 % si pagas en 10 días; si no, a 30» es, para quien lo ofrece, un préstamo de un 37 % anual.'],
+      ['calc', {
+        titulo: 'Interés anual equivalente de un descuento',
+        vars: [
+          { id: 'd', nombre: 'Descuento', min: 0.5, max: 10, paso: 0.5, valor: 2, unidad: '%' },
+          { id: 'n', nombre: 'Días que se adelanta el pago', min: 5, max: 120, paso: 5, valor: 60, unidad: 'días' },
+          { id: 'f', nombre: 'Importe de la factura', min: 100, max: 100000, paso: 100, valor: 10000, unidad: '€' },
+          { id: 'i', nombre: 'Interés anual de otra financiación', min: 0, max: 30, paso: 0.5, valor: 8, unidad: '%' },
+        ],
+        salidas: [
+          { nombre: 'Interés anual equivalente', formula: 'd/(100-d)*365/n*100', unidad: '%', destacado: true },
+          { nombre: 'Lo que cuesta el descuento', formula: 'f*d/100', unidad: '€' },
+          { nombre: 'Lo que costaría financiarte esos días', formula: 'f*(1-d/100)*i/100*n/365', unidad: '€' },
+        ],
+        nota: 'Interés simple y sin comisiones de apertura. Si no tienes otra forma de pagar algo urgente, el descuento puede compensar aunque sea caro.',
+      }],
+      ['comparar', {
+        a: { t: 'Te ofrecen el descuento', items: ['2 % por pagar a 10 días en vez de a 30', 'Equivale a ganar un 37 % anual', 'Con caja de sobra, suele compensar aceptarlo'] },
+        b: { t: 'Lo ofreces tú', items: ['El mismo 2 % a tus clientes', 'Pagas un 37 % anual por cobrar antes', 'Solo tiene sentido si la caja te ahoga'] },
+      }],
+      ['mito', 'Un descuento del 1 % por pronto pago es insignificante.', 'Depende de los días. Un 1 % por adelantar 15 días equivale a un 24,6 % anual. Si tienes dinero parado, aceptarlo como cliente rinde más que casi cualquier depósito.'],
+      ['quiz', 'Tu proveedor te ofrece un 3 % si pagas al contado en vez de a 45 días. Tienes el dinero en la cuenta sin usar. ¿Qué haces?', ['Pagar a 45 días: el dinero está mejor en tu cuenta', 'Pagar al contado: es como ganar un 25 % anual', 'Da igual'], 1, '3 ÷ 97 × 365 ÷ 45 ≈ 25 % anual. Una cuenta remunerada difícilmente da eso. Solo lo pensaría si ese dinero hace falta para algo urgente antes de 45 días.'],
+      ['aplica', ['Pregunta a tus proveedores principales si hacen descuento por pagar antes y calcula su interés anual.', 'Si tú ofreces descuentos así, compáralos con lo que costaría una póliza de crédito.', 'Para cobrar antes sin descuento, prueba primero con señal al empezar y facturas por hitos.']],
+    ],
+  },
 ];

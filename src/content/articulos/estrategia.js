@@ -402,4 +402,106 @@ export default [
       ['aplica', ['Haz una lista con tus decisiones pendientes y colócalas en el mapa.', 'Cierra hoy las fáciles de deshacer.', 'Para la más difícil de deshacer, diseña una prueba de menos de un mes.']],
     ],
   },
+  {
+    id: 'precios-paquetes', titulo: 'Tres paquetes: el caro existe para que el del medio parezca razonable', materia: 'estrategia', nivel: 3, min: 5,
+    entrada: 'Ofrecer varias versiones del mismo producto cambia qué compra la gente y cuánto deja cada venta. Así se diseñan con números, no a ojo.',
+    bloques: [
+      ['p', 'Con un solo precio, quien valora mucho lo tuyo paga lo mismo que quien apenas lo valora. Con **paquetes** (básico, estándar y completo) cada cliente elige el suyo. Y el precio del caro actúa de **ancla**: una referencia que hace que el del medio parezca sensato.'],
+      ['capas', [
+        ['Completo', 'Para quien lo quiere todo y rápido. Lo compran pocos, pero sube la referencia y deja el mayor margen.'],
+        ['Estándar', 'El que quieres que se elija. Resuelve el problema entero.'],
+        ['Básico', 'Entrada barata, con un límite claro que invite a subir: menos entregas, sin soporte, sin personalizar.'],
+      ]],
+      ['ejemplo', 'Una fotógrafa de producto imaginaria', 'Cobraba 400 € por sesión. Pasa a tres opciones: 250 € (10 fotos sin retoque), 450 € (25 fotos retocadas) y 900 € (25 fotos, un vídeo corto y entrega en 48 horas). De cada 10 clientes, 2 eligen el básico, 6 el estándar y 2 el completo. Su precio medio pasa de 400 € a **500 €**.'],
+      ['calc', {
+        titulo: 'Precio medio con tres paquetes',
+        vars: [
+          { id: 'a', nombre: 'Precio básico', min: 0, max: 2000, paso: 10, valor: 250, unidad: '€' },
+          { id: 'b', nombre: 'Precio estándar', min: 0, max: 5000, paso: 10, valor: 450, unidad: '€' },
+          { id: 'c', nombre: 'Precio completo', min: 0, max: 10000, paso: 50, valor: 900, unidad: '€' },
+          { id: 'pa', nombre: 'Eligen el básico', min: 0, max: 100, paso: 5, valor: 20, unidad: '%' },
+          { id: 'pc', nombre: 'Eligen el completo', min: 0, max: 100, paso: 5, valor: 20, unidad: '%' },
+        ],
+        salidas: [
+          { nombre: 'Eligen el estándar', formula: 'max(0,100-pa-pc)', unidad: '%' },
+          { nombre: 'Precio medio por cliente', formula: '(a*pa+b*max(0,100-pa-pc)+c*pc)/100', unidad: '€', destacado: true },
+        ],
+        nota: 'Si básico y completo suman más del 100 %, la cuenta deja de tener sentido. Los porcentajes salen de tus ventas reales tras unas semanas, no de lo que esperas.',
+      }],
+      ['h', 'Lo que hace que funcione'],
+      ['lista', ['Diferencias que se entienden de un vistazo: número de entregas, plazo, soporte. No «más valor».', 'El básico es útil, pero con un límite que moleste a quien lo quiere todo.', 'El salto de precio entre opciones parece menor que el salto en lo que recibes.', 'Marca la opción recomendada: mucha gente agradece que le digas qué elige la mayoría.']],
+      ['mito', 'Si nadie compra el paquete caro, sobra.', 'Puede estar haciendo su trabajo: subir la referencia. Quítalo una temporada y mira si cae la parte que elige el estándar. Y si alguien lo compra de vez en cuando, suele ser tu venta más rentable.'],
+      ['quiz', 'Al añadir el básico de 250 €, muchos que antes pagaban 400 € eligen ahora el básico. ¿Qué falla?', ['El básico es demasiado completo', 'Hay demasiados paquetes', 'El estándar es demasiado barato'], 0, 'Si el básico resuelve casi todo, se convierte en la versión barata de lo que ya vendías. Quítale algo que de verdad importe a tu cliente típico, como el retoque o el plazo.'],
+      ['aplica', ['Divide lo que vendes en lo esencial, lo que ahorra tiempo y lo exclusivo.', 'Monta tres opciones y haz que el estándar sea lo que hoy compra la mayoría, a un precio algo mayor.', 'Durante 30 ventas, apunta cuál se elige y recalcula el precio medio.', 'Si el básico se lleva la mayoría, endurece su límite.']],
+    ],
+  },
+  {
+    id: 'ltv-por-canal', titulo: 'LTV por canal: el cliente barato de conseguir puede salir caro', materia: 'estrategia', nivel: 3, min: 5,
+    entrada: 'Un mismo coste de captación no vale igual en todos los canales, porque los clientes que llegan por cada uno se comportan distinto. Hay que medir lo que deja cada origen.',
+    bloques: [
+      ['p', 'El **LTV** (el margen que deja un cliente durante toda su relación contigo) se suele calcular como media de todos. Pero quien llega por un cupón de descuento no se parece a quien llega por la recomendación de un amigo. Si separas el LTV por **canal de origen**, las decisiones cambian.'],
+      ['barras', { titulo: 'Margen que deja un cliente en 12 meses según por dónde llegó (tienda imaginaria)', unidad: '€', datos: [['Recomendación', 180], ['Anuncios en redes', 140], ['Buscador sin pago', 120], ['Web de cupones', 40]] }],
+      ['ejemplo', 'El canal que parecía el mejor', 'Imagina que la web de cupones trae clientes a 25 € y los anuncios en redes, a 60 €. Mirando solo el coste, ganan los cupones. Pero esos clientes compran una vez, con descuento, y devuelven más: dejan 40 € en un año. Los de redes dejan 140 €. Por cliente, el canal «caro» deja 80 € netos y el barato, 15 €.'],
+      ['calc', {
+        titulo: 'Compara dos canales',
+        vars: [
+          { id: 'c1', nombre: 'Coste de captar en el canal A', min: 1, max: 500, paso: 1, valor: 25, unidad: '€' },
+          { id: 'l1', nombre: 'Margen en 12 meses, canal A', min: 1, max: 2000, paso: 5, valor: 40, unidad: '€' },
+          { id: 'c2', nombre: 'Coste de captar en el canal B', min: 1, max: 500, paso: 1, valor: 60, unidad: '€' },
+          { id: 'l2', nombre: 'Margen en 12 meses, canal B', min: 1, max: 2000, paso: 5, valor: 140, unidad: '€' },
+        ],
+        salidas: [
+          { nombre: 'LTV entre CAC, canal A', formula: 'l1/c1', unidad: 'x' },
+          { nombre: 'LTV entre CAC, canal B', formula: 'l2/c2', unidad: 'x' },
+          { nombre: 'Ganancia neta por cliente, A', formula: 'l1-c1', unidad: '€' },
+          { nombre: 'Ganancia neta por cliente, B', formula: 'l2-c2', unidad: '€', destacado: true },
+        ],
+        nota: 'Usa el margen a 12 meses para medir a todos con la misma vara: los clientes recientes aún no han tenido tiempo de repetir. Con pocos clientes por canal, las cifras bailan mucho.',
+      }],
+      ['h', 'Cómo sacarlo sin herramientas caras'],
+      ['pasos', [
+        ['Guarda el origen de cada cliente', 'En la ficha o en el pedido: enlaces etiquetados, un código por canal o la pregunta «¿cómo nos conociste?».'],
+        ['Agrupa por mes de llegada y canal', 'Clientes de enero por redes, de enero por recomendación, y así.'],
+        ['Suma su margen a los 3, 6 y 12 meses', 'Margen, no facturación: resta producto, envío y devoluciones.'],
+        ['Divide entre los clientes del grupo', 'Es el LTV de ese canal a esa edad. Ponlo al lado de su coste de captación.'],
+      ]],
+      ['quiz', 'Los clientes que llegan por recomendación tienen el mejor LTV, pero son pocos. ¿Qué tiene más sentido?', ['Ignorarlo: no se puede comprar', 'Invertir en que ocurra más: pedir recomendaciones y premiar a quien recomienda', 'Pasar todo el presupuesto de anuncios a recomendaciones de golpe'], 1, 'No puedes comprar recomendaciones como clics, pero sí pedirlas en el momento justo y darles un premio. Si el canal deja más por cliente, cada euro que le dedicas rinde más. Sin abandonar de golpe lo que ya funciona.'],
+      ['aplica', ['Desde hoy, guarda el canal de origen de cada cliente nuevo.', 'Con lo que tengas, calcula el margen a 6 meses por canal, aunque sean pocos datos.', 'Pon al lado el coste de captación de cada canal y ordénalos por ganancia neta por cliente.', 'Reparte el presupuesto del próximo mes según ese orden y revisa en tres meses.']],
+    ],
+  },
+  {
+    id: 'priorizar-apuestas', titulo: 'Prioriza con números: impacto, confianza y facilidad', materia: 'estrategia', nivel: 3, min: 4,
+    entrada: 'Siempre hay más ideas que tiempo. Puntuar cada una con tres criterios sencillos evita elegir la más divertida o la última que se te ocurrió.',
+    bloques: [
+      ['p', 'El método **ICE** puntúa cada idea del 1 al 10 en tres cosas: **impacto** (cuánto movería tu número principal), **confianza** (cuánta prueba tienes de que funcionará) y **facilidad** (lo contrario del esfuerzo). Se multiplican y se ordena. No es ciencia, pero obliga a decir en voz alta por qué crees en cada idea.'],
+      ['calc', {
+        titulo: 'Puntuación ICE de una idea',
+        vars: [
+          { id: 'i', nombre: 'Impacto', min: 1, max: 10, paso: 1, valor: 7, unidad: 'pts' },
+          { id: 'c', nombre: 'Confianza', min: 1, max: 10, paso: 1, valor: 4, unidad: 'pts' },
+          { id: 'e', nombre: 'Facilidad', min: 1, max: 10, paso: 1, valor: 6, unidad: 'pts' },
+        ],
+        salidas: [
+          { nombre: 'Puntuación', formula: 'i*c*e', unidad: 'pts', destacado: true },
+          { nombre: 'Sobre el máximo posible (1.000)', formula: 'i*c*e/10', unidad: '%' },
+        ],
+        nota: 'Puntúa todas las ideas en la misma sesión y con la misma escala. Si dudas entre dos notas de confianza, pon la más baja.',
+      }],
+      ['barras', { titulo: 'Puntuación ICE de cinco ideas en una academia de idiomas imaginaria', unidad: 'pts', datos: [['Clase de prueba gratis', 336], ['Programa de recomendación', 280], ['Intensivo de verano', 210], ['Web nueva', 90], ['App propia', 48]] }],
+      ['matriz', {
+        x: ['Mucho esfuerzo', 'Poco esfuerzo'], y: ['Poco impacto', 'Mucho impacto'],
+        puntos: [
+          { t: 'Nueva oferta de entrada', x: 80, y: 82, d: 'Impacto alto y se prueba en una semana. Va primero.' },
+          { t: 'Nueva línea de producto', x: 15, y: 85, d: 'Puede cambiarlo todo, pero son meses. Antes, valídala con una preventa pequeña.' },
+          { t: 'Rediseñar el logo', x: 30, y: 20, d: 'Mucho trabajo y un efecto en ventas difícil de ver. Puede esperar.' },
+          { t: 'Plantilla de respuestas', x: 85, y: 35, d: 'Poco impacto, pero casi gratis. Hazla en un hueco.' },
+        ],
+      }],
+      ['h', 'Sube la confianza antes de apostar fuerte'],
+      ['p', 'Una idea de mucho impacto y poca confianza no se descarta: se **abarata la prueba**. Una preventa, una página con lista de espera o diez llamadas pueden subir la confianza de 3 a 7 en una semana. Entonces sí merece el esfuerzo grande.'],
+      ['mito', 'Las ideas de más impacto deben ir siempre primero.', 'Si son muy difíciles y poco seguras, pueden bloquearte meses sin aprender nada. Varias ideas medianas y rápidas suelen enseñar más, y algunas suben la confianza en la grande.'],
+      ['quiz', 'Idea A: impacto 9, confianza 2, facilidad 3. Idea B: impacto 5, confianza 7, facilidad 8. ¿Cuál va primero?', ['A, porque su impacto casi dobla al de B', 'B: puntúa 280 frente a 54 y se hace pronto', 'Las dos a la vez'], 1, 'A da 9 × 2 × 3 = 54 y B, 5 × 7 × 8 = 280. Haz B y, mientras, busca una prueba barata que suba la confianza en A antes de dedicarle meses.'],
+      ['aplica', ['Apunta todas las ideas que tienes en la cabeza, sin filtrar.', 'Puntúa cada una de 1 a 10 en impacto, confianza y facilidad, y multiplica.', 'Elige las dos primeras para este mes y aparca el resto con una fecha de revisión.', 'Para la idea grande con poca confianza, diseña una prueba de una semana.']],
+    ],
+  },
 ];

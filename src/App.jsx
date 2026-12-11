@@ -15,6 +15,7 @@ import { Aprender, Materia } from './features/aprender/Aprender.jsx';
 import { Articulo } from './features/aprender/Articulo.jsx';
 import { Curso } from './features/aprender/Cursos.jsx';
 import { Redaccion } from './features/aprender/Redaccion.jsx';
+import { Caso, Test } from './features/aprender/Practica.jsx';
 import { Mentalidad } from './features/mentalidad/Mentalidad.jsx';
 import { Diario } from './features/mentalidad/Diario.jsx';
 import { Experiencia } from './features/mentalidad/Experiencia.jsx';
@@ -31,12 +32,12 @@ const zonaArticulo = (id, s) => MATERIAS[articulo(id, s)?.materia]?.espacio || '
 const PANTALLAS = {
   inicio: [Inicio, 'inicio', true], negocios: [Negocios, 'negocios', true], panorama: [Panorama, 'negocios'], negocio: [Negocio, 'negocios'], canal: [Canal, 'negocios'],
   oportunidades: [Oportunidades, 'oportunidades', true], modelo: [Modelo, 'oportunidades'], investigacion: [Investigacion, 'oportunidades'], simulador: [Simulador, 'oportunidades'],
-  aprender: [Aprender, 'aprender', true], materia: [Materia, (id) => MATERIAS[id]?.espacio || 'aprender'], articulo: [Articulo, zonaArticulo], curso: [Curso, 'aprender'], redaccion: [Redaccion, 'aprender'],
+  aprender: [Aprender, 'aprender', true], materia: [Materia, (id) => MATERIAS[id]?.espacio || 'aprender'], articulo: [Articulo, zonaArticulo], curso: [Curso, 'aprender'], test: [Test, 'aprender'], caso: [Caso, 'aprender'], redaccion: [Redaccion, 'aprender'],
   mentalidad: [Mentalidad, 'mentalidad', true], diario: [Diario, 'mentalidad'], experiencia: [Experiencia, 'mentalidad'],
   buscar: [Buscar, 'inicio'], ajustes: [Ajustes, 'inicio'], actividad: [Actividad, 'inicio'],
 };
 // Las subpestañas no son otra pantalla: no repiten la animación ni mueven el desplazamiento.
-const CON_ID = new Set(['negocio', 'canal', 'modelo', 'investigacion', 'simulador', 'materia', 'articulo', 'curso', 'experiencia']);
+const CON_ID = new Set(['negocio', 'canal', 'modelo', 'investigacion', 'simulador', 'materia', 'articulo', 'curso', 'experiencia', 'test', 'caso']);
 const posiciones = new Map();
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 

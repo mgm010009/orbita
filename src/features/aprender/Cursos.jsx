@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { guardar, uno, useDatos } from '../../data/store.js';
 import { cx, ir } from '../../lib/util.js';
-import { articulo, cursos, lectura } from '../../content/index.js';
+import { CASOS, TESTS, articulo, cursos, lectura } from '../../content/index.js';
 import { MATERIAS, NIVELES } from '../../content/formato.js';
 import { Anillo, Boton, Cabecera, Menu, Progreso, Seccion, Vacio } from '../../ui/base.jsx';
 import { Area } from '../../ui/formulario.jsx';
@@ -33,7 +33,7 @@ export function Curso({ id }) {
       <div className="cur-h"><Anillo v={p} t={78} g={6} color="var(--c)">{Math.round(p * 100)} %</Anillo><div><h1>{c.titulo}</h1><small>{p >= 1 ? 'Completado' : p > 0 ? 'En marcha' : 'Sin empezar'}, nivel {NIVELES[c.nivel].toLowerCase()}, {minutos(s, c)} min</small></div></div>
       <p className="texto">{c.resumen}</p>
       {sig && <Boton ancho icono="seguir" className="sep" onClick={() => ir(`articulo/${sig}`)}>{p > 0 ? 'Continuar' : 'Empezar'}</Boton>}
-      {c.modulos.map((m, i) => <Seccion key={m.titulo} t={`${i + 1}. ${m.titulo}`}><ol className="camino">{m.articulos.map((a) => articulo(a, s)).filter(Boolean).map((a) => { n++; return <li key={a.id} className={cx(hecho(s, a.id) && 'ok', a.id === sig && 'ahora')}><button type="button" onClick={() => ir(`articulo/${a.id}`)}><i>{hecho(s, a.id) ? <Icono n="ok" t={14} g={2.6} /> : n}</i><span><b>{a.titulo}</b><small>{MATERIAS[a.materia].nombre}, {a.min} min{a.revision === 'pendiente' && ', sin revisar'}</small></span></button></li>; })}</ol>{m.ejercicio && <Ejercicio id={`${id}:${i}`} texto={m.ejercicio} />}</Seccion>)}
+      {c.modulos.map((m, i) => <Seccion key={m.titulo} t={`${i + 1}. ${m.titulo}`}><ol className="camino">{m.articulos.map((a) => articulo(a, s)).filter(Boolean).map((a) => { n++; return <li key={a.id} className={cx(hecho(s, a.id) && 'ok', a.id === sig && 'ahora')}><button type="button" onClick={() => ir(`articulo/${a.id}`)}><i>{hecho(s, a.id) ? <Icono n="ok" t={14} g={2.6} /> : n}</i><span><b>{a.titulo}</b><small>{MATERIAS[a.materia].nombre}, {a.min} min{a.revision === 'pendiente' && ', sin revisar'}</small></span></button></li>; })}</ol>{m.ejercicio && <Ejercicio id={`${id}:${i}`} texto={m.ejercicio} />}{m.practica?.map((p) => { const t = TESTS.find((x) => x.id === p); const c = CASOS.find((x) => x.id === p); const x = t || c; const r = x && uno(s, 'practica', `p:${p}`); return x && <button key={p} type="button" className="cur-prac" onClick={() => ir(`${t ? 'test' : 'caso'}/${p}`)}><Icono n={t ? 'ok' : 'maletin'} t={18} /><span><small>{t ? 'Test' : 'Caso práctico'}</small><b>{x.titulo}</b></span>{r ? <em>{Math.round((r.mejor / r.max) * 100)} %</em> : <Icono n="sig" t={15} />}</button>; })}</Seccion>)}
       {c.faltan?.length > 0 && <Seccion t="Temas que faltan por escribir"><div className="sug">{c.faltan.map((f) => <button key={f} type="button" onClick={() => ir(`redaccion/${encodeURIComponent(f)}`)}>{f}</button>)}</div></Seccion>}
       <Seccion t="Para llevarte"><div className={cx('cierre', p >= 1 && 'on')}><p>{c.conclusion}</p></div></Seccion>
     </div>

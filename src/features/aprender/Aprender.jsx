@@ -9,14 +9,15 @@ import { Icono } from '../../ui/Icono.jsx';
 import { Favorito, Ficha, Relaciones, esFavorito, resolver, useBorrado } from '../comun/fichas.jsx';
 import { Adjuntos } from '../oportunidades/Investigar.jsx';
 import { ListaCursos, progresoCurso } from './Cursos.jsx';
+import { ListaPractica } from './Practica.jsx';
 import { Portada } from './Portada.jsx';
 
-const TABS = [['descubrir', 'Descubrir'], ['cursos', 'Minicursos'], ['biblioteca', 'Mi biblioteca']];
+const TABS = [['descubrir', 'Descubrir'], ['practicar', 'Practicar'], ['cursos', 'Cursos'], ['biblioteca', 'Biblioteca']];
 export const HECHO = ['leido', 'aprendido', 'aplicado'];
 export const MAT_A = Object.entries(MATERIAS).filter(([, m]) => m.espacio === 'aprender');
 
 export function Aprender({ sub }) {
-  const tab = TABS.some(([k]) => k === sub) ? sub : 'descubrir'; const V = { descubrir: Descubrir, cursos: ListaCursos, biblioteca: Biblioteca }[tab];
+  const tab = TABS.some(([k]) => k === sub) ? sub : 'descubrir'; const V = { descubrir: Descubrir, practicar: ListaPractica, cursos: ListaCursos, biblioteca: Biblioteca }[tab];
   return <><Cabecera titulo="Aprendizaje" acciones={<BotonIcono n="pluma" l="Crear artículos" onClick={() => ir('redaccion')} />} /><Segmentos ops={TABS} v={tab} on={(k) => cambiar(`aprender/${k}`)} /><div key={tab} className="vista"><V /></div></>;
 }
 

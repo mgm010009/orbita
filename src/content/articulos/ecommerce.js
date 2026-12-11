@@ -493,4 +493,115 @@ export default [
       ['aplica', ['Divide lo que ingresaste el mes pasado entre tus visitas y multiplícalo por 1.000.', 'Mira tus tres páginas más vistas y escribe qué venía a resolver quien llega.', 'Prueba una sola vía nueva en una sola página durante un mes.']],
     ],
   },
+  {
+    id: 'cro-ficha-checkout', titulo: 'CRO: arregla primero el paso donde se va más dinero', materia: 'ecommerce', nivel: 3, min: 5,
+    entrada: 'Mejorar la conversión no es probar botones al azar. Es medir cada paso de la compra, ver dónde se pierde más dinero y atacar la causa con orden.',
+    bloques: [
+      ['p', '**CRO** (optimización de la conversión) es mejorar la parte de las visitas que acaba comprando. El error típico es empezar por lo que se ve, como el color del botón, en vez de por el paso con la mayor fuga. Primero se mide; luego se decide.'],
+      ['embudo', [
+        ['Visitas a fichas', 10000, 'Llegan a la página de un producto.'],
+        ['Añaden al carrito', 700, 'Aquí manda la ficha: fotos, precio, envío y dudas resueltas.'],
+        ['Empiezan el pago', 420, 'El coste de envío suele sorprender en este punto.'],
+        ['Compran', 250, 'Formularios, métodos de pago y confianza en el último clic.'],
+      ]],
+      ['calc', {
+        titulo: 'Qué paso compensa más mejorar',
+        vars: [
+          { id: 'v', nombre: 'Visitas a fichas al mes', min: 1000, max: 200000, paso: 1000, valor: 10000, unidad: 'n' },
+          { id: 'a', nombre: 'Añaden al carrito', min: 1, max: 30, paso: 0.5, valor: 7, unidad: '%' },
+          { id: 'b', nombre: 'Empiezan el pago, de los carritos', min: 10, max: 100, paso: 5, valor: 60, unidad: '%' },
+          { id: 'c', nombre: 'Compran, de los que empiezan', min: 10, max: 100, paso: 5, valor: 60, unidad: '%' },
+          { id: 't', nombre: 'Ticket medio', min: 5, max: 500, paso: 5, valor: 50, unidad: '€' },
+        ],
+        salidas: [
+          { nombre: 'Ingresos al mes', formula: 'v*a/100*b/100*c/100*t', unidad: '€', destacado: true },
+          { nombre: '+1 punto en añadir al carrito', formula: 'v/100*b/100*c/100*t', unidad: '€' },
+          { nombre: '+10 puntos en empezar el pago', formula: 'v*a/100*10/100*c/100*t', unidad: '€' },
+          { nombre: '+10 puntos en terminar la compra', formula: 'v*a/100*b/100*10/100*t', unidad: '€' },
+        ],
+        nota: 'Un punto arriba del embudo puede valer como diez abajo. Elige comparando lo que ganarías con lo difícil que es mover cada paso.',
+      }],
+      ['h', 'Qué mirar en cada paso'],
+      ['comparar', {
+        a: { t: 'Ficha de producto', items: ['Fotos de uso real y de tamaño, no solo de catálogo', 'Coste y plazo de envío visibles antes del carrito', 'Respuesta a las 3 dudas que más te preguntan', 'Reseñas con foto, incluidas las críticas'] },
+        b: { t: 'Pago', items: ['Comprar sin crear cuenta', 'Pocos campos y dirección autocompletada', 'Los métodos de pago que usa tu público', 'Sin sorpresas: el mismo total que en el carrito'] },
+      }],
+      ['ejemplo', 'Ver comprar a 5 personas vale más que una encuesta', 'Imagina que pides a cinco conocidos que compren en tu tienda mientras piensan en voz alta. Tres suben y bajan buscando la guía de tallas. No necesitas una prueba A/B para saber que debe estar junto al botón. Las pruebas son para dudas reales; lo evidente se arregla.'],
+      ['quiz', 'El 60 % de quienes empiezan el pago lo abandonan justo al ver el envío. ¿Qué pruebas primero?', ['Cambiar el color del botón de pagar', 'Mostrar el envío en la ficha y revisar su precio', 'Añadir más fotos al producto'], 1, 'El problema es una sorpresa en el último paso. Si el envío se ve desde el principio, quien no lo acepta se va antes, y quien sigue ya lo ha asumido. Luego decide si conviene abaratarlo.'],
+      ['aplica', ['Saca de tu analítica las cuatro cifras del embudo del último mes.', 'Pon tus números en la calculadora y mira qué mejora da más dinero.', 'Pide a 5 personas que compren mientras piensan en voz alta y apunta cada duda.', 'Arregla lo evidente ya y reserva las pruebas A/B para lo que de verdad dudes.']],
+    ],
+  },
+  {
+    id: 'analisis-abc', titulo: 'Análisis ABC: pocos productos pagan la tienda y otros la frenan', materia: 'ecommerce', nivel: 3, min: 5,
+    entrada: 'Ordenar el catálogo por el margen que deja cada producto, no por unidades vendidas, enseña qué reponer siempre, qué vigilar y qué dejar de tener.',
+    bloques: [
+      ['p', 'El **análisis ABC** ordena los productos por lo que aportan y los separa en tres grupos. **A**: los pocos que dejan la mayor parte del margen. **B**: el centro. **C**: la cola larga que aporta poco. Hazlo por margen en euros, no por ventas: un producto muy vendido con margen fino puede ser C.'],
+      ['barras', { titulo: 'Margen del trimestre por producto en una tienda de cerámica imaginaria', unidad: '€', datos: [['Taza grande', 4200], ['Juego de cuencos', 3100], ['Plato llano', 1300], ['Jarra', 900], ['Portavelas', 300], ['Cucharita', 120], ['Posavasos', 80]] }],
+      ['p', 'Dos productos de siete dejan el **73 %** del margen. Los tres últimos, juntos, el **5 %**. Quedarte dos meses sin la taza grande te costaría más que perder los tres últimos durante un año entero.'],
+      ['comparar', {
+        a: { t: 'Grupo A', items: ['Nunca sin stock: pide con margen de seguridad', 'Las mejores fotos y textos de la tienda', 'Negocia primero el precio de su proveedor'] },
+        b: { t: 'Grupo C', items: ['Stock mínimo o fabricación bajo pedido', 'Cuenta el espacio, las fotos y la atención que piden', 'Retíralos si no ayudan a vender los A'] },
+      }],
+      ['calc', {
+        titulo: '¿Merece la pena mantener un producto C?',
+        vars: [
+          { id: 'm', nombre: 'Margen que deja al trimestre', min: 0, max: 5000, paso: 10, valor: 120, unidad: '€' },
+          { id: 's', nombre: 'Dinero parado en su stock', min: 0, max: 20000, paso: 50, valor: 600, unidad: '€' },
+          { id: 'k', nombre: 'Coste anual del dinero parado', min: 0, max: 30, paso: 1, valor: 10, unidad: '%' },
+          { id: 'h', nombre: 'Horas al trimestre que te ocupa', min: 0, max: 40, paso: 0.5, valor: 3, unidad: 'h' },
+          { id: 'w', nombre: 'Valor de tu hora', min: 0, max: 100, paso: 1, valor: 20, unidad: '€' },
+        ],
+        salidas: [
+          { nombre: 'Coste del stock al trimestre', formula: 's*k/100/4', unidad: '€' },
+          { nombre: 'Coste de tus horas', formula: 'h*w', unidad: '€' },
+          { nombre: 'Lo que aporta de verdad', formula: 'm-s*k/100/4-h*w', unidad: '€', destacado: true },
+        ],
+        nota: 'No cuenta el espacio en el almacén ni el riesgo de que se quede sin vender. Algunos C se compran junto a un A: antes de retirarlo, mira si aparece en pedidos con productos A.',
+      }],
+      ['pasos', [
+        ['Exporta ventas por producto', 'Unidades y margen en euros del último trimestre o del último año.'],
+        ['Ordena de más a menos margen', 'Y calcula el porcentaje acumulado en una columna.'],
+        ['Corta en grupos', 'Como orientación: A hasta el 70-80 % acumulado, B hasta el 95 %, C el resto.'],
+        ['Decide por grupo', 'Reposición, fotos, precio y espacio según el grupo, no igual para todos.'],
+      ]],
+      ['quiz', 'Un producto vende muchas unidades pero deja el 2 % del margen. ¿En qué grupo va y qué haces?', ['En el A, porque es el que más se vende', 'En el C: revisa su precio o su coste, o úsalo como gancho a propósito', 'Retirarlo ya'], 1, 'El análisis se hace por margen. Si vende mucho y deja poco, o subes su precio, o bajas su coste, o lo mantienes sabiendo que atrae compras de productos A. Pero que sea una decisión, no una casualidad.'],
+      ['aplica', ['Saca el margen en euros de cada producto en el último trimestre.', 'Ordénalos y márcalos como A, B o C.', 'Comprueba si algún A se quedó sin stock y calcula cuánto te costó.', 'Elige un C y decide: subir precio, vender bajo pedido o retirarlo.']],
+    ],
+  },
+  {
+    id: 'rebajas-adelantadas', titulo: 'Rebajas: cuántas ventas creas y cuántas solo adelantas', materia: 'ecommerce', nivel: 3, min: 5,
+    entrada: 'Una promoción con récord de pedidos puede dejar menos margen que una semana normal. Hay que restar las ventas que habrían llegado igual y el bajón de después.',
+    bloques: [
+      ['p', 'Durante una rebaja compra gente que no habría comprado: ventas **creadas**. Pero también quien iba a comprar igual a precio completo, o quien solo **adelanta** una compra de las semanas siguientes. A todos les regalas el descuento. El récord del día no es el resultado.'],
+      ['linea', { titulo: 'Pedidos por semana alrededor de una rebaja (tienda imaginaria)', unidad: 'n', x: ['S1', 'S2', 'S3', 'S4 rebaja', 'S5', 'S6', 'S7', 'S8'], series: [
+        { nombre: 'Pedidos', puntos: [100, 98, 102, 260, 60, 75, 92, 100] },
+        { nombre: 'Semana normal', puntos: [100, 100, 100, 100, 100, 100, 100, 100] },
+      ] }],
+      ['p', 'La semana de rebajas suma 160 pedidos más de lo normal. Pero en las tres siguientes faltan 73: eran compras adelantadas. Las ventas creadas de verdad son unas **87**, y el descuento lo cobraron los 260 pedidos, también los 100 que habrían llegado igual.'],
+      ['calc', {
+        titulo: 'Margen real de una rebaja',
+        vars: [
+          { id: 'n', nombre: 'Pedidos en una semana normal', min: 10, max: 5000, paso: 10, valor: 100, unidad: 'n' },
+          { id: 'r', nombre: 'Pedidos en la semana de rebaja', min: 10, max: 20000, paso: 10, valor: 260, unidad: 'n' },
+          { id: 'b', nombre: 'Pedidos que faltan después', min: 0, max: 5000, paso: 1, valor: 73, unidad: 'n' },
+          { id: 'm', nombre: 'Margen por pedido a precio normal', min: 1, max: 200, paso: 1, valor: 20, unidad: '€' },
+          { id: 'd', nombre: 'Descuento por pedido', min: 0, max: 100, paso: 1, valor: 8, unidad: '€' },
+        ],
+        salidas: [
+          { nombre: 'Margen extra mirando solo esa semana', formula: 'r*(m-d)-n*m', unidad: '€' },
+          { nombre: 'Resultado real, con el bajón', formula: 'r*(m-d)-n*m-b*m', unidad: '€', destacado: true },
+          { nombre: 'Descuento con el que quedas a cero', formula: 'max(0,(r*m-n*m-b*m)/r)', unidad: '€' },
+        ],
+        nota: 'No cuenta a los clientes nuevos que vuelvan a precio normal más adelante: si los hay, súmalos aparte. Es justo lo que conviene medir después de cada rebaja.',
+      }],
+      ['p', 'Con los números del ejemplo, la semana parece dejar 1.120 € extra, pero con el bajón el resultado es **340 € negativo**. Con un descuento de unos 6,70 € por pedido en vez de 8 €, habría quedado a cero.'],
+      ['comparar', {
+        a: { t: 'Suele crear ventas', items: ['Dirigida a clientes nuevos o canales nuevos', 'En productos que se compran una vez', 'Con un motivo y una fecha que no se repiten cada mes'] },
+        b: { t: 'Suele adelantarlas', items: ['Enviada a tus clientes habituales', 'En productos que se reponen', 'Tan frecuente que la gente espera a la siguiente'] },
+      }],
+      ['mito', 'Si en rebajas vendo el doble, la rebaja ha funcionado.', 'Si el descuento se come más de la mitad del margen de cada pedido, vender el doble deja menos dinero que una semana normal, y eso antes de restar el bajón posterior.'],
+      ['quiz', 'Tu margen normal por pedido es de 20 €. Haces un 25 % de descuento sobre un precio de 60 €. ¿Cuánto margen queda por pedido?', ['15 €', '5 €', '20 €'], 1, 'El 25 % de 60 € son 15 €, que salen enteros de tu margen: de 20 € quedan 5 €. Necesitas cuatro pedidos para ganar lo que antes daba uno. Pasa siempre el descuento a euros y compáralo con el margen, no con el precio.'],
+      ['aplica', ['Saca los pedidos por semana de tu última promoción, con tres semanas antes y tres después.', 'Calcula el resultado real con la calculadora, restando el bajón.', 'En la próxima, prueba a limitarla a clientes nuevos o a productos que no se reponen.', 'Si tienes lista de correo, deja una parte sin oferta y compara lo que compra con lo que compra quien la recibió.']],
+    ],
+  },
 ];

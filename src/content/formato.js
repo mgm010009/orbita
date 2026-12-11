@@ -3,6 +3,7 @@
 import { compile } from '../lib/expr.js';
 
 export const MATERIAS = {
+  arranque: { nombre: 'Puesta en marcha', largo: 'Montar el negocio de verdad', color: '#5fd4c4', espacio: 'aprender' },
   fundamentos: { nombre: 'Fundamentos', largo: 'Fundamentos para emprender', color: '#6d9bff', espacio: 'aprender' },
   economia: { nombre: 'Economía', largo: 'Economía práctica', color: '#2cc4a7', espacio: 'aprender' },
   marketing: { nombre: 'Marketing', largo: 'Marketing, publicidad y marca', color: '#f2719a', espacio: 'aprender' },
@@ -123,5 +124,21 @@ export function validarModelo(m) {
   need(m.simulador === null || SIMULADORES_ID.includes(m.simulador), 'simulador');
   need(arr(m.articulos, 1, 4, (x) => txt(x, 60)), 'articulos: 1-4 ids');
   need(refsOk(m.refs, 1), 'refs {t,url,fecha}');
+  return e;
+}
+
+// ---------- Práctica: tests y casos ----------
+// Test: { id, titulo, materia, nivel, preguntas: [[pregunta, [opciones], índiceCorrecto, explicación]] }
+// Caso: { id, titulo, materia, nivel, contexto, datos: [[etiqueta, valor]], pasos: [{ t, ops: [{ l, p: 0|1|2, e }] }], cierre }
+const pregunta = ([q, ops, ok, why]) => txt(q, 260) && arr(ops, 2, 4, (x) => txt(x, 140)) && Number.isInteger(ok) && ok >= 0 && ok < ops.length && txt(why, 360);
+export function validarPractica(x) {
+  const e = []; const need = (ok, m) => ok || e.push(m);
+  need(/^[a-z0-9-]{3,60}$/.test(x.id || ''), 'id'); need(txt(x.titulo, 80), 'titulo (80)'); need(Object.hasOwn(MATERIAS, x.materia) && MATERIAS[x.materia].espacio === 'aprender', 'materia'); need(Object.hasOwn(NIVELES, x.nivel), 'nivel');
+  if (x.preguntas) need(arr(x.preguntas, 6, 14, pregunta), 'preguntas: 6-14 [pregunta(260), opciones 2-4 (140), correcta, explicación(360)]');
+  else {
+    need(txt(x.contexto, 600), 'contexto (600)'); need(x.datos === undefined || arr(x.datos, 1, 6, (d) => Array.isArray(d) && txt(d[0], 40) && txt(String(d[1]), 40)), 'datos: 1-6 [etiqueta, valor]');
+    need(arr(x.pasos, 3, 6, (p) => obj(p) && txt(p.t, 420) && arr(p.ops, 2, 4, (o) => obj(o) && txt(o.l, 160) && [0, 1, 2].includes(o.p) && txt(o.e, 360)) && p.ops.some((o) => o.p === 2)), 'pasos: 3-6 { t(420), ops 2-4 { l(160), p 0|1|2, e(360) } con al menos una de 2 puntos }');
+    need(txt(x.cierre, 600), 'cierre (600)');
+  }
   return e;
 }
