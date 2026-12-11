@@ -66,7 +66,7 @@ export function App() {
   const inmersiva = nombre === 'experiencia';
   return (
     <>
-      <div className="luz" />
+      <div className="luz"><i className="luz-o" /><i className="luz-r" /></div>
       <div className="app">
         <Red clave={clave}><main key={clave} className={cx(!inmersiva && 'pag', dir.current, `p-${nombre}`)}><Pantalla id={id} sub={sub} /></main></Red>
       </div>

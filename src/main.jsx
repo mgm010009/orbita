@@ -6,6 +6,7 @@ import '@fontsource-variable/newsreader/wght-italic.css';
 import './styles/base.css';
 import './styles/zonas.css';
 import './styles/articulos.css';
+import './styles/identidad.css';
 import { App } from './App.jsx';
 import { abrir } from './data/store.js';
 import { Avisos } from './ui/base.jsx';
