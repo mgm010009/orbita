@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/contenido.test.js tests/calculos.test.js"
+    "test": "node --test tests/contenido.test.js tests/calculos.test.js",
+    "publicar": "npm test && npm run build && node scripts/publicar.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

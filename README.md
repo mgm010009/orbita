@@ -15,4 +15,4 @@ npm run build   # versión final en dist/
 - `src/data`: base de datos, catálogos (métricas, canales…), cálculos y simuladores.
 - `src/features`: una carpeta por zona. `src/ia`: única puerta a la IA.
 
-Sin publicar todavía.
+Publicada en https://mgm010009.github.io/orbita/ . Para subir una versión nueva: `npm run publicar` (prueba, compila y sube dist/ a la rama gh-pages).
