@@ -38,6 +38,45 @@ export default [
       { nombre: '1-800-GOT-JUNK?', detalle: 'Brian Scudamore la creó en Vancouver en 1989 al ver una camioneta vieja que retiraba trastos y pensar que podía hacerlo mejor. Creció franquiciando y en 2025 tenía 138 ubicaciones. Un servicio humilde con trato cuidado.', ref: 0 },
       { nombre: 'Mybike Mobile', detalle: 'Red de talleres itinerantes que repara bicis y patinetes a domicilio con una bici de carga. Declara más de 30.000 reparaciones al año y ocho unidades en España. El taller sin local evita el mayor gasto fijo.', ref: 1 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Limpieza a domicilio', r: 'Limpiezas de casas y pisos turísticos cada semana o quincena. Poco equipo y mucha agenda: el dinero sale de clientes que repiten.', inv: [300, 2000], margen: 'Medio: lo limitan las horas', cobro: 'Por servicio o cuota mensual, con bizum o transferencia al acabar.', stock: 'Sin stock: productos y utensilios', riesgo: 'Al contratar, salario y Seguridad Social se comen el margen; trabajar sin contrato expone a sanciones.', para: 'Quien quiere ingresos desde la primera semana y no tiene ahorros.' },
+        { n: 'Oficio técnico con avisos', r: 'Fontanería, electricidad, persianas. Ticket más alto y desplazamiento cobrado, pero hace falta oficio y, en gas o electricidad, habilitación.', inv: [2000, 8000], margen: 'Alto en mano de obra', cobro: 'Desplazamiento, mano de obra y material, al terminar. Precio cerrado si el trabajo es estándar.', stock: 'Piezas comunes en la furgoneta', riesgo: 'Avisos sueltos y lejos: mucho volante y poca factura. Garantía si algo falla después.', para: 'Quien ya domina un oficio y quiere dejar de trabajar para otro.' },
+        { n: 'Servicio de nicho con equipo', r: 'Placas solares, sofás, cristales en altura: un servicio que pocos ofrecen, con una máquina concreta y precio por unidad fácil de vender.', inv: [1500, 6000], margen: 'Alto: el equipo trabaja rápido', cobro: 'Por placa, plaza o metro cuadrado. Pago al acabar o bono anual de dos visitas.', stock: 'Equipo específico y poco producto', riesgo: 'Demanda de temporada y máquina parada sin avisos. En altura exige formación y seguro.', para: 'Quien busca un hueco con poca competencia.' },
+        { n: 'Mantenimiento para comunidades', r: 'Contratos con administradores de fincas o gestores de pisos: limpieza, pequeñas reparaciones, jardines. Menos margen por visita y cobro fijo.', inv: [1000, 5000], margen: 'Medio-bajo, pero estable', cobro: 'Factura mensual a 30 días. Los extras, con presupuesto aparte.', stock: 'Algo de material de reposición', riesgo: 'Cobros a 30-60 días y un administrador que concentra muchos clientes: si se va, se lleva varios.', para: 'Quien prefiere estabilidad a tickets altos y sabe organizar rutas.' },
+      ],
+      ciclo: [
+        ['Aviso', 'Llega por la ficha de Google, WhatsApp o una plataforma. Suele ganar quien contesta primero y con precio.'],
+        ['Precio y cita', 'Precio cerrado si el trabajo es estándar; si no, visita corta. La cita se encaja en la ruta de esa zona.'],
+        ['Trabajo', 'Llegas a la hora, proteges la casa, haces el trabajo y enseñas el resultado con fotos de antes y después.'],
+        ['Cobro', 'En el momento, con tarjeta o bizum, y factura al móvil. Cobrar días después multiplica los impagos.'],
+        ['Reseña y repetición', 'Pides la reseña allí mismo y propones la próxima revisión con fecha, dentro de tres o seis meses.'],
+      ],
+      cuentas: {
+        t: 'Una limpieza de 12 placas solares en una casa',
+        precio: 121,
+        partes: [['IVA (21 %)', 21], ['Producto y agua', 4], ['Gasolina y desgaste', 8], ['Seguro y equipo prorrateados', 6], ['Anuncios locales', 10], ['Cuota de autónomo prorrateada', 8]],
+        nota: 'Ejemplo orientativo, no datos reales. Supone 100 € más IVA, dos horas con el trayecto y unos 35 servicios al mes. Quedan 64 € antes del IRPF: unos 32 € por hora.',
+      },
+      semana: [
+        ['Lunes', 'Contestas los avisos del fin de semana, confirmas citas y cierras la ruta: zona norte el martes, sur el jueves.'],
+        ['Martes a viernes', 'Cuatro o cinco servicios al día en la misma zona. Entre uno y otro, respondes mensajes desde el coche.'],
+        ['Viernes por la tarde', 'Facturas pendientes, reposición de producto y llamadas a clientes de hace seis meses para la revisión.'],
+        ['Sábado por la mañana', 'Urgencias y clientes que solo pueden ese día, con un precio algo mayor.'],
+      ],
+      errores: [
+        'Cobrar por horas: el cliente desconfía y tú ganas menos cuanto más rápido trabajas.',
+        'Aceptar avisos en toda la provincia. Una hora de coche por un trabajo de 60 € te deja sin margen.',
+        'No pedir la reseña en el momento: días después casi nadie la escribe.',
+        'Bajar precio para competir con quien trabaja sin factura en vez de diferenciarte en trato y garantía.',
+      ],
+      numeros: [
+        ['Servicios por día', 'Orientación propia: en trabajos cortos, menos de tres al día indica que fallan la ruta o la captación.'],
+        ['Tiempo de coche sobre trabajo', 'Orientación propia: si pasa del 30 %, agrupa por zonas o cobra más el desplazamiento.'],
+        ['Clientes que repiten en un año', 'Orientación propia: apunta a que vuelva uno de cada tres. Es lo que abarata la captación.'],
+        ['Coste por trabajo conseguido', 'Lo gastado en anuncios o plataformas entre trabajos cerrados. Compáralo con lo que te deja uno.'],
+      ],
+    },
     primerPaso: 'Elige un servicio y ofrécelo este fin de semana en tres grupos de barrio con precio cerrado y dos huecos. Si los llenas, sube el precio la semana siguiente. Sigue hasta que alguien diga que es caro.',
     simulador: null, articulos: ['primeros-clientes', 'recomendaciones', 'establecer-precios', 'procesos'],
     refs: [
@@ -79,6 +118,45 @@ export default [
       { nombre: 'MiiN Cosmetics', detalle: 'Tiendas de cosmética coreana. Cerró 2025 con 48 puntos de venta en Europa, 29 de ellos en España, y 40 millones de euros de facturación. Una categoría estrecha y explicada en persona, en plena época de compra online.', ref: 1 },
       { nombre: 'Tipos Infames', detalle: 'Librería y vinoteca de Malasaña (Madrid). Anunció su cierre en enero de 2026 tras 15 años y con público fiel. Sus dueños señalaron la gentrificación. Prensa posterior apunta al choque entre alquiler y margen del libro.', ref: 2 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Tienda de barrio con mostrador', r: 'Local pequeño en calle secundaria con un surtido estrecho. Vive de vecinos y aficionados que vuelven cada mes.', inv: [15000, 40000], margen: 'Bruto 30-50 % según categoría', cobro: 'Venta en caja con tarjeta. El género se paga al proveedor a 30-60 días.', stock: 'Sí: es el gran dinero parado del negocio', riesgo: 'Alquiler y género sin vender. Una mala renovación del contrato te obliga a empezar de cero.', para: 'Quien conoce muy bien una categoría y puede estar detrás del mostrador.' },
+        { n: 'Tienda con actividades', r: 'Juegos de mesa, plantas, cocina: el local se llena con talleres, partidas o catas cobradas por plaza. El producto se vende a quien ya está dentro.', inv: [20000, 60000], margen: 'Alto en actividades, medio en producto', cobro: 'Plazas pagadas por adelantado en la web y venta en caja.', stock: 'Moderado: material de talleres y producto', riesgo: 'Depende de que alguien enseñe bien. Si las actividades no se llenan, el local sigue costando.', para: 'Quien disfruta enseñando y creando comunidad.' },
+        { n: 'Tienda temporal o rincón', r: 'Puesto en mercadillos, tienda de unas semanas o un rincón dentro de otro comercio. Sin alquiler largo.', inv: [1000, 6000], margen: 'Parecido, sin alquiler fijo', cobro: 'Venta directa; al comercio que te acoge le pagas un porcentaje pactado o una cuota.', stock: 'Poco: lo justo para unas semanas', riesgo: 'Ventas irregulares y dependencia del anfitrión. Sirve para probar; rara vez da para vivir.', para: 'Quien quiere ver ventas reales antes de firmar un alquiler.' },
+        { n: 'Tienda física con venta online', r: 'El local da confianza y la web vende fuera del barrio. Duplica tareas: fotos, envíos y devoluciones.', inv: [20000, 70000], margen: 'Menor online por envíos y anuncios', cobro: 'Caja y pasarela de pago. Las plataformas pagan con unos días de retraso.', stock: 'Sí, compartido entre tienda y web', riesgo: 'Dedicar horas a una web que vende poco y descuidar el mostrador que paga el alquiler.', para: 'Quien ya tiene clientes fieles que piden envíos.' },
+      ],
+      ciclo: [
+        ['Compra de género', 'Pides poco y a menudo a distribuidores. Lo pagas a 30-60 días: si no se vende antes, lo pagas de tu bolsillo.'],
+        ['Escaparate', 'Escaparate y mostrador cambian cada pocas semanas. Lo nuevo es lo que hace entrar a los habituales.'],
+        ['Visita y consejo', 'El cliente pregunta, prueba y compra. Tu consejo es lo que justifica el precio frente al móvil.'],
+        ['Cobro', 'Al momento, en caja. El banco cobra una pequeña comisión por cada pago con tarjeta.'],
+        ['Contacto y vuelta', 'Pides WhatsApp o correo para avisar de novedades y actividades. Así vuelve sin que pagues anuncios.'],
+      ],
+      cuentas: {
+        t: 'Una venta media de 48,40 € en una tienda de juegos de mesa',
+        precio: 48.4,
+        partes: [['IVA (21 %)', 8.4], ['Coste del juego', 24], ['Alquiler prorrateado', 3], ['Luz, seguro y gestoría', 1.5], ['Comisión de tarjeta', 0.2], ['Merma y género parado', 1.5]],
+        nota: 'Ejemplo orientativo. Supone margen bruto del 40 %, 1.200 € de alquiler y unas 400 ventas al mes. Quedan unos 9,80 € por venta para tu sueldo, la cuota de autónomo y reservas.',
+      },
+      semana: [
+        ['Lunes por la mañana', 'Pedidos a proveedores, repaso de lo que no se vende y preparación de novedades.'],
+        ['Martes a viernes', 'Mostrador de 10 a 14 y de 17 a 20:30. En horas muertas, redes, encargos y fotos.'],
+        ['Jueves por la tarde', 'Actividad con plazas pagadas: partida, taller o cata.'],
+        ['Sábado', 'Suele ser el día fuerte. Toda la atención en la tienda; nada de tareas de oficina.'],
+      ],
+      errores: [
+        'Llenar la tienda de género el primer mes para que «se vea llena». Es dinero parado que puede tardar un año en salir.',
+        'Elegir el local por bonito sin calcular cuántas ventas diarias pide su alquiler.',
+        'Competir en precio con internet en productos que el cliente compara en el móvil.',
+        'No guardar el contacto de los clientes: si te mudas o cierras, empiezas de cero.',
+      ],
+      numeros: [
+        ['Ticket medio', 'Lo que gasta cada cliente. Sube con consejo y complementos, no con descuentos.'],
+        ['Ventas diarias para cubrir gastos', 'Gastos fijos del mes entre margen por venta y días abiertos. Compáralo cada semana con lo real.'],
+        ['Rotación del género', 'Orientación propia: lo que lleva seis meses sin venderse, a liquidar y no volver a pedir.'],
+        ['Alquiler sobre ventas', 'Orientación propia: por encima del 10-15 % de lo vendido sin IVA, cuesta mucho que salgan las cuentas.'],
+      ],
+    },
     primerPaso: 'Alquila un puesto o un escaparate temporal dos fines de semana antes de Navidad o de tu temporada. Apunta venta media y personas que entran. Con eso calcula si pagaría el alquiler real que te piden.',
     simulador: null, articulos: ['punto-equilibrio', 'inventario', 'margen', 'fidelizar'],
     refs: [
@@ -121,6 +199,45 @@ export default [
     ejemplos: [
       { nombre: 'Goiko', detalle: 'Empezó en 2013 en Madrid con un préstamo de 50.000 euros. En 2018 un fondo compró el 80 % por 120 millones y superó los 130 restaurantes. Tras la pandemia, la deuda y más competencia, en diciembre de 2025 pasó a manos de uno de sus financiadores.', ref: 0 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Café o bar de desayunos', r: 'Barra, pocas mesas, café, tostadas y bollería. Muchos tickets pequeños por la mañana y casi sin cocina.', inv: [20000, 60000], margen: 'Alto en café y bebida', cobro: 'Al momento, muchos pagos pequeños con tarjeta.', stock: 'Bajo: compras diarias o dos veces por semana', riesgo: 'Todo depende de la ubicación: con poco paso no se llega al volumen que hace falta.', para: 'Quien quiere horario de mañana y una operación sencilla.' },
+        { n: 'Restaurante de menú del día', r: 'Comidas de diario a precio cerrado para quien trabaja cerca. Mucha rotación a mediodía; las noches cuesta llenarlas.', inv: [40000, 120000], margen: 'Ajustado: lo compensa el volumen', cobro: 'Al momento. Algunas empresas pagan con tarjetas restaurante, que cobran comisión.', stock: 'Producto fresco comprado cada uno o dos días', riesgo: 'Plantilla de cocina y sala que se paga aunque llueva, y competencia en cada calle de oficinas.', para: 'Quien sabe cocinar en volumen y controlar compras.' },
+        { n: 'Restaurante de carta o concepto', r: 'Un plato o estilo por el que se viene a propósito. Ticket más alto, reservas y fines de semana fuertes.', inv: [60000, 150000], margen: 'Mayor por plato, más coste fijo', cobro: 'Al momento; señal para grupos grandes.', stock: 'Producto fresco y bodega: ojo a caducidades', riesgo: 'Obra cara y arranque lento. Si el concepto no engancha, la deuda se queda.', para: 'Quien ya ha trabajado en cocina y tiene una idea muy clara.' },
+        { n: 'Catering sin sala', r: 'Cocinas para eventos, empresas o comidas de grupo desde un obrador. Sin camareros fijos ni alquiler de calle.', inv: [15000, 50000], margen: 'Bueno: compras justas por encargo', cobro: 'Señal al reservar y resto antes o al acabar. Empresas, a 30 días.', stock: 'Mínimo: compras por encargo', riesgo: 'Ingresos irregulares y pocos clientes grandes. El obrador necesita registro sanitario.', para: 'Quien cocina bien y no quiere atar su vida a una sala abierta.' },
+      ],
+      ciclo: [
+        ['Compras', 'Pides a proveedores cada uno o dos días según reservas y lo vendido la semana anterior.'],
+        ['Preparación', 'Por la mañana se corta, se cocinan bases y se porciona. Aquí se decide cuánto se tira.'],
+        ['Servicio', 'El cliente se sienta, pide, come y paga. Cada mesa que se libera antes es otra venta.'],
+        ['Caja', 'Cobro al momento. Al cerrar, cuadras caja y apuntas cuánto se vendió de cada plato.'],
+        ['Cierre', 'Limpieza, recuento rápido y pedido del día siguiente. Lo que sobra hoy es coste mañana.'],
+      ],
+      cuentas: {
+        t: 'Un menú del día de 14 € en un restaurante de barrio',
+        precio: 14,
+        partes: [['IVA (10 %)', 1.27], ['Materia prima y merma', 4.2], ['Personal prorrateado', 4.5], ['Alquiler prorrateado', 1.1], ['Luz, gas y agua', 0.8], ['Seguros, gestoría y otros', 0.5]],
+        nota: 'Ejemplo orientativo. Supone 120 menús al día, 22 días al mes, 2.900 € de alquiler y cinco personas en plantilla. Quedan unos 1,60 € por menú: por eso pesa tanto cada plato tirado.',
+      },
+      semana: [
+        ['Lunes', 'Muchos cierran o abren solo a mediodía. Compras grandes, revisión de costes y horarios del personal.'],
+        ['Martes a viernes', 'Mañana de preparación, servicio de 13:30 a 16:00, recogida y pedidos. Si abres de noche, segundo turno.'],
+        ['Viernes y sábado', 'Los días de más caja y más personal. Tú en sala o en el pase, no en la oficina.'],
+        ['Domingo o día de cierre', 'Mirar ventas por plato y lo tirado en la semana. Quitar de la carta lo que no sale.'],
+      ],
+      errores: [
+        'Calcular el precio del plato solo con la materia prima, sin personal, alquiler ni merma.',
+        'Carta larga: más género distinto, más merma y una cocina más lenta.',
+        'Abrir con todo el dinero gastado en obra y sin colchón para los primeros meses flojos.',
+        'Contratar para el pico del sábado y pagar esas horas también el martes vacío.',
+      ],
+      numeros: [
+        ['Coste de materia prima', 'Orientación propia: entre el 25 y el 35 % del precio sin IVA. Por encima, revisa raciones y compras.'],
+        ['Personal sobre ventas', 'Orientación propia: si pasa del 35-40 % de lo vendido sin IVA, sobran horas o faltan clientes.'],
+        ['Ocupación por turno', 'Comensales servidos entre plazas disponibles. Mídelo por día de la semana.'],
+        ['Gasto medio por persona', 'Sube con bebida y postre, que dejan más margen que el plato principal.'],
+      ],
+    },
     primerPaso: 'Monta cuatro cenas o un puesto en eventos con cocina autorizada y tu carta de cinco platos. Apunta coste exacto, gasto por persona y quién vuelve. Es barato comparado con firmar diez años de alquiler.',
     simulador: null, articulos: ['punto-equilibrio', 'costes-fijos-variables', 'flujo-caja', 'control-costes'],
     refs: [GOIKO, DAE],
@@ -158,6 +275,44 @@ export default [
       { nombre: 'Singularu', detalle: 'La marca de joyas usó franquicias para crecer deprisa y en 2026 contaba que ya no son su prioridad: mantiene un 20 % de tiendas así y apuesta por recomprar. Entiende qué querrá la central contigo dentro de cinco años.', ref: 1 },
       { nombre: 'La Wash', detalle: 'Lavanderías de autoservicio con más de 400 centros en España, Portugal e Irlanda, según su ficha. Anuncia inversión desde 45.000 € y un margen del 40-45 %: son cifras comerciales de la marca, justo las que debes contrastar con franquiciados.', ref: 2 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Servicio sin local', r: 'Limpieza, reformas o clases a domicilio con marca y método ajenos. Trabajas desde casa o una furgoneta y vendes tú.', inv: [15000, 35000], margen: 'Medio, menos el royalty', cobro: 'Cobras al cliente; pagas canon de entrada y un royalty o cuota fija cada mes.', stock: 'Sin stock', riesgo: 'Pagar por una marca que nadie conoce en tu zona: la venta sigue siendo cosa tuya.', para: 'Quien quiere método y formación sin firmar un local.' },
+        { n: 'Tienda o servicio en local', r: 'Lavandería, estética, óptica, ropa. Obra con diseño de la central, proveedores marcados y un local elegido con ella.', inv: [40000, 120000], margen: 'Lo marcan la central y sus precios', cobro: 'Ventas en caja; royalty y publicidad sobre ventas cada mes.', stock: 'Según actividad; a menudo comprado a la central', riesgo: 'Compras obligadas caras y un alquiler largo con ventas por debajo del dossier.', para: 'Quien tiene capital y prefiere seguir un manual a inventar.' },
+        { n: 'Restauración franquiciada', r: 'Hamburguesas, pizza, café. La inversión más alta y la operación más dura: plantilla grande y horarios largos.', inv: [100000, 200000], margen: 'Estrecho tras royalty y personal', cobro: 'Ventas diarias; royalty, publicidad y a veces cuota de tecnología sobre ventas.', stock: 'Producto fresco de proveedor homologado', riesgo: 'Deuda alta y margen pequeño: un local con ventas medianas apenas paga el préstamo.', para: 'Quien tiene experiencia en hostelería y aspira a varios locales.' },
+      ],
+      ciclo: [
+        ['Elegir y firmar', 'Dossier, llamadas a franquiciados, contrato revisado por un abogado y pago del canon.'],
+        ['Local y obra', 'La central aprueba el local y marca diseño y proveedores. Tú pagas obra, fianza y equipo.'],
+        ['Formación y apertura', 'Semanas en un local de la marca y apoyo en la apertura. La campaña inicial la sueles pagar tú.'],
+        ['Venta diaria', 'El cliente compra como en cualquier local de la cadena. Tú llevas personal, caja y pedidos.'],
+        ['Pago a la central', 'Cada mes, royalty y publicidad sobre ventas, aunque ese mes pierdas dinero.'],
+        ['Renovar o salir', 'Al acabar el plazo renuevas, traspasas con permiso de la central o cierras según el contrato.'],
+      ],
+      cuentas: {
+        t: 'Un mes de una tienda franquiciada que vende 20.000 € sin IVA',
+        precio: 20000,
+        partes: [['Coste del producto', 9000], ['Royalty (5 %)', 1000], ['Publicidad de la red (2 %)', 400], ['Alquiler', 2500], ['Personal (dos personas)', 4800], ['Luz, seguros y gestoría', 700], ['Cuota del préstamo', 1000]],
+        nota: 'Ejemplo orientativo, no de una marca real. Supone royalty del 5 %, publicidad del 2 % y que trabajas en la tienda: los 600 € que quedan son tu sueldo. Pide cuentas reales a franquiciados.',
+      },
+      semana: [
+        ['Lunes', 'Pedido a la central o a proveedores homologados y horarios del personal.'],
+        ['Martes a sábado', 'Tienda abierta: atender, reponer y cubrir bajas. Si no hay encargado, quien cubre eres tú.'],
+        ['Una vez por semana', 'Informe de ventas a la central y llamada con el supervisor de zona, si la marca lo tiene.'],
+        ['Final de mes', 'Royalty, publicidad, nóminas y alquiler. Comparar con el dossier y ver si cuadra.'],
+      ],
+      errores: [
+        'Creerse las ventas del dossier sin hablar con franquiciados elegidos por ti, incluidos los que se fueron.',
+        'Firmar sin abogado y descubrir después la cláusula de no competencia o las compras obligadas caras.',
+        'Invertirlo todo sin colchón: la central cobra igual en los meses flojos.',
+        'Pensar que la marca trae clientes sola. Donde no se conoce, la captación es tuya.',
+      ],
+      numeros: [
+        ['Ventas reales frente al dossier', 'Compáralas cada mes. Si a los seis meses vas un 30 % por debajo, rehaz las cuentas del negocio.'],
+        ['Pagos a la central sobre ventas', 'Royalty, publicidad y sobreprecio de compras obligadas. Súmalo todo: es tu coste de la marca.'],
+        ['Meses para recuperar la inversión', 'Inversión total entre lo que queda al mes tras tu sueldo. Rehaz la cifra del dossier con tus números.'],
+      ],
+    },
     primerPaso: 'Elige una marca y siéntate un martes y un sábado frente a uno de sus locales a contar clientes. Multiplica por el gasto medio y compara con el dossier. Después llama a tres franquiciados.',
     simulador: null, articulos: ['analisis-mercado', 'rentabilidad', 'punto-equilibrio', 'decisiones-estrategicas'],
     refs: [
@@ -200,6 +355,44 @@ export default [
       { nombre: 'La Wash', detalle: 'Red de lavanderías sin personal permanente, con más de 400 centros en tres países, según su ficha en L’Express Franchise. Ofrece recomprar los equipos si el local no resulta rentable: pregunta siempre a qué precio y en qué plazo.', ref: 0 },
       { nombre: 'Lavanderías de autoservicio', detalle: 'Son ya más de la mitad de las lavanderías en España y más del 70 % del crecimiento del sector, según un estudio citado en 2026. El mismo análisis cuenta que completan ingresos con bebidas, paquetería o acuerdos con empresas.', ref: 1 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Autoservicio', r: 'Lavandería o taquillas: máquinas que el cliente usa solo. Mucha inversión en equipo y pocas horas de personal.', inv: [40000, 120000], margen: 'Alto por uso; pesan las máquinas', cobro: 'Pago en la máquina o app con tarjeta; a veces bonos.', stock: 'Detergente y consumibles', riesgo: 'Averías, vandalismo y luz cara. Si el barrio no usa el servicio, las máquinas se siguen pagando.', para: 'Quien tiene capital y poco tiempo para estar en el local.' },
+        { n: 'Servicio con cita', r: 'Peluquería, estética, fisioterapia: tú o tu equipo atendéis con cita. Inversión moderada; el ingreso depende de llenar horas.', inv: [8000, 40000], margen: 'Alto, con techo en la agenda', cobro: 'Al acabar cada cita; bonos de sesiones por adelantado.', stock: 'Producto de uso y algo de venta', riesgo: 'Si quien atiende se va, se lleva clientes. Cada hueco vacío es una hora pagada sin ingreso.', para: 'Quien domina un oficio y quiere su propio sillón o camilla.' },
+        { n: 'Taller de arreglos', r: 'Bicis, móviles, ropa: arreglos rápidos con piezas baratas en un local pequeño que vive de la recomendación.', inv: [8000, 25000], margen: 'Alto en mano de obra', cobro: 'Al recoger el arreglo, con presupuesto aceptado antes de empezar.', stock: 'Piezas y repuestos comunes', riesgo: 'Arreglos que nadie recoge y reclamaciones de garantía. Con tickets pequeños hace falta mucho volumen.', para: 'Quien es habilidoso y quiere un negocio sencillo.' },
+        { n: 'Clases de barrio', r: 'Yoga, baile o refuerzo en grupos pequeños con cuota mensual. Ingreso estable si los horarios se llenan.', inv: [10000, 35000], margen: 'Bueno con grupos llenos', cobro: 'Cuota mensual domiciliada o por adelantado.', stock: 'Sin stock', riesgo: 'Verano y vacaciones vacían las clases; un grupo de cuatro no paga el alquiler.', para: 'Quien enseña algo y quiere ingresos recurrentes.' },
+      ],
+      ciclo: [
+        ['Te descubren', 'Pasan por delante, pregunta un vecino o buscan «cerca de mí». Tu rótulo y tu ficha de Google trabajan solos.'],
+        ['Primera visita', 'Precio claro en la puerta y un trato que se recuerde. Muchos prueban una vez y deciden.'],
+        ['Pago', 'Al momento, por uso o cita. Ofreces bono o cuota para las siguientes veces.'],
+        ['Costumbre', 'Recordatorio por WhatsApp, cita fija o bono que caduca. Lo habitual es lo rentable.'],
+        ['Recomendación', 'El cliente habitual trae a familia y vecinos. En proximidad, casi toda la captación es esta.'],
+      ],
+      cuentas: {
+        t: 'Un mes de una lavandería de autoservicio con unos 1.000 usos',
+        precio: 6000,
+        partes: [['Alquiler', 1100], ['Luz, agua y gas', 1300], ['Detergente y consumibles', 300], ['Cuota de las máquinas', 1500], ['Limpieza y mantenimiento', 600], ['Seguro, alarma y gestoría', 250], ['Comisiones de pago', 90]],
+        nota: 'Ejemplo orientativo, sin IVA. Supone 1.000 usos a 6 € y máquinas financiadas a cinco años. Quedan unos 860 € antes de impuestos; cuando termines de pagar las máquinas, subirá.',
+      },
+      semana: [
+        ['Cada día', 'Abrir o pasar por el local, limpiar, revisar máquinas o agenda y contestar mensajes.'],
+        ['Lunes', 'Repasar usos o citas de la semana anterior y huecos de la siguiente. Escribir a quien lleva tiempo sin venir.'],
+        ['Mitad de semana', 'Compras, mantenimiento y visita a un negocio cercano (pisos turísticos, bares) para ofrecer servicio.'],
+        ['Sábado', 'Día fuerte en citas y en lavandería. Mejor estar presente.'],
+      ],
+      errores: [
+        'Elegir el local por precio sin contar cuánta gente vive a diez minutos andando.',
+        'Comprar maquinaria nueva y cara cuando aún no sabes si el barrio usará el servicio.',
+        'Creer que el autoservicio no da trabajo: sin limpieza diaria y averías resueltas rápido, la gente no vuelve.',
+        'No tener bonos ni cuotas: cada visita depende de que el cliente se acuerde de ti.',
+      ],
+      numeros: [
+        ['Usos o citas por día', 'Gastos fijos del mes entre margen por uso y días abiertos: es el mínimo diario que necesitas.'],
+        ['Ocupación en horas punta', 'Orientación propia: por debajo del 50 %, falta captar; por encima del 85 %, toca subir precio.'],
+        ['Clientes que vuelven', 'Cuántos de los del mes pasado han repetido. Al principio debe crecer cada mes.'],
+      ],
+    },
     primerPaso: 'Dibuja un círculo de diez minutos a pie y pregunta a 40 vecinos cuándo fue la última vez que pagaron por ese servicio y dónde. Si la mayoría no recuerda, no hay costumbre que captar.',
     simulador: null, articulos: ['punto-equilibrio', 'analisis-mercado', 'fidelizar', 'coste-oportunidad'],
     refs: [
@@ -240,6 +433,45 @@ export default [
     ejemplos: [
       { nombre: 'Cintas', detalle: 'Empezó en 1929 en Estados Unidos recogiendo trapos usados de fábricas para lavarlos y revenderlos. Pasó al alquiler de uniformes, y luego a higiene, botiquines y extintores. En 2025 ingresó 10.300 millones de dólares, según Wikipedia.', ref: 0 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Limpieza de oficinas y locales', r: 'Visitas fuera de horario con personal propio. Mucha competencia: se gana con fiabilidad, partes con fotos y rutas compactas.', inv: [2000, 10000], margen: 'Bajo-medio tras salarios', cobro: 'Cuota mensual fija según horas y frecuencia, a 30 días.', stock: 'Producto y máquinas pequeñas', riesgo: 'Subidas del convenio con contratos a precio cerrado, y bajas que hay que cubrir esa misma noche.', para: 'Quien sabe organizar personas y horarios.' },
+        { n: 'Mantenimiento técnico', r: 'Climatización, legionela, extintores: revisiones exigidas por ley o muy recomendables. Menos competencia y contratos largos.', inv: [8000, 20000], margen: 'Medio-alto', cobro: 'Contrato anual por revisiones y extras por cada reparación.', stock: 'Repuestos y aparatos de medida', riesgo: 'Responsabilidad si algo falla, y carnés y certificaciones que cuestan tiempo y dinero.', para: 'Técnicos con formación que quieren clientes fijos.' },
+        { n: 'Suministro con ruta', r: 'Fruta para oficinas, agua, dispensadores de higiene, alfombras: repones en cada visita y cobras producto y servicio.', inv: [5000, 20000], margen: 'Medio sobre producto', cobro: 'Factura mensual por consumo o tarifa fija.', stock: 'Sí: producto que rota rápido', riesgo: 'La gasolina se come el margen si la ruta está dispersa; producto que caduca si calculas mal.', para: 'Quien disfruta organizando logística y rutas.' },
+      ],
+      ciclo: [
+        ['Visita comercial', 'Ves el sitio, preguntas qué falla con el proveedor actual y mides superficie, frecuencia y horarios.'],
+        ['Presupuesto', 'Horas, frecuencia, qué incluye y qué no. Precio mensual con revisión anual por escrito.'],
+        ['Prueba y arranque', 'Primer mes supervisado por ti. Ajustas tiempos reales y corriges cualquier queja el mismo día.'],
+        ['Servicio fijo', 'Visitas con parte y fotos. El cliente apenas te ve; que tampoco tenga motivos para llamarte.'],
+        ['Factura y cobro', 'Factura a primeros de mes y cobro a 30-60 días. Las nóminas las pagas antes.'],
+        ['Ampliar', 'Ofreces otro servicio al mismo cliente y visitas a sus vecinos del polígono.'],
+      ],
+      cuentas: {
+        t: 'Un mes de limpieza de una oficina, tres visitas por semana',
+        precio: 1000,
+        partes: [['Salario y Seguridad Social', 620], ['Producto y consumibles', 50], ['Desplazamiento', 40], ['Seguros y prevención', 30], ['Máquinas prorrateadas', 20], ['Supervisión y gestión', 60]],
+        nota: 'Ejemplo orientativo, sin IVA. Supone 39 horas al mes a un coste de empresa de unos 16 € por hora y un cliente cerca de otros. Quedan 180 €; con la ruta dispersa, buena parte se va en coche.',
+      },
+      semana: [
+        ['Lunes', 'Repasar partes del fin de semana, cubrir bajas y confirmar rutas.'],
+        ['Tardes y noches', 'Turnos en clientes fuera de horario. Tú supervisas por sorpresa un par de visitas.'],
+        ['Miércoles por la mañana', 'Visitas comerciales en el polígono o barrio donde ya trabajas.'],
+        ['Viernes', 'Facturas, reclamar cobros vencidos y pedidos de producto.'],
+      ],
+      errores: [
+        'Dar precio sin leer el convenio colectivo y perder dinero en cuanto suben los salarios.',
+        'Aceptar clientes lejos de la ruta porque «es un contrato más».',
+        'Dejar que un solo cliente pase del 30 % de la facturación: si se va, no puedes pagar nóminas.',
+        'No dejar rastro del trabajo: sin partes ni fotos, cada queja acaba en descuento.',
+      ],
+      numeros: [
+        ['Margen por contrato', 'Precio menos personal, producto y trayecto. Revísalo cliente a cliente: suele haber alguno en pérdidas.'],
+        ['Días medios de cobro', 'Si pasan de 60, necesitas más caja para adelantar nóminas.'],
+        ['Clientes que se van al año', 'Orientación propia: si se va más de uno de cada diez, el fallo está en el servicio.'],
+        ['Peso del mayor cliente', 'Orientación propia: ninguno por encima del 25-30 % de la facturación.'],
+      ],
+    },
     primerPaso: 'Visita en persona 20 empresas de un mismo polígono y pregunta qué servicio les da más quebraderos. Ofrece a las tres más descontentas un mes de prueba pagado. Con dos contratos cercanos ya hay ruta.',
     simulador: 'agencia', articulos: ['encontrar-clientes', 'negociar', 'flujo-caja', 'procesos'],
     refs: [ref('Wikipedia: Cintas', 'https://en.wikipedia.org/wiki/Cintas')],
@@ -277,6 +509,43 @@ export default [
     ejemplos: [
       { nombre: 'Domino’s Horno 24/7', detalle: 'En julio de 2026 Domino’s, operada en España por Alsea, instaló sus primeras máquinas que hornean pizza en menos de tres minutos en dos gasolineras de Madrid. Interempresas cita a DBK: el vending de alimentos y bebidas facturó 1.375 millones en España en 2024, un 7,8 % más.', ref: 0 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Máquinas en empresas y centros', r: 'Café, bebidas y snacks en naves, talleres, residencias o gimnasios. Pagas comisión al sitio y repones en ruta.', inv: [3000, 15000], margen: 'Alto por unidad, neto bajo', cobro: 'Monedas, tarjeta o móvil en la máquina. Liquidas la comisión al dueño del sitio.', stock: 'Producto con caducidad, en ruta y almacén', riesgo: 'Sitios con poco consumo y una comisión que se come el margen.', para: 'Quien quiere crecer máquina a máquina sin local.' },
+        { n: 'Café para empresas', r: 'Cafetera en la oficina con cápsulas o grano; la empresa paga por consumo o tarifa fija. Menos venta suelta, ingreso más estable.', inv: [2000, 10000], margen: 'Medio, con cobro asegurado', cobro: 'Factura mensual a la empresa.', stock: 'Café y consumibles', riesgo: 'Competir con marcas grandes que ceden la máquina. Si la empresa cierra, se va el contrato.', para: 'Quien prefiere vender a empresas que a máquinas sueltas.' },
+        { n: 'Tienda automática 24 horas', r: 'Local en zona de paso con varias máquinas: bebida, snacks, comida, básicos. Abierta siempre y sin dependiente.', inv: [20000, 60000], margen: 'Medio: paga alquiler y luz', cobro: 'Tarjeta y móvil en cada máquina.', stock: 'Amplio: muchas referencias con caducidad', riesgo: 'Vandalismo, quejas vecinales y normas municipales. Compite con el súper de al lado.', para: 'Quien tiene un local barato en un barrio con estudiantes o vida nocturna.' },
+      ],
+      ciclo: [
+        ['Conseguir el sitio', 'Visitas empresas o locales y pactas por escrito comisión o alquiler, duración y quién paga la luz.'],
+        ['Instalar', 'Colocas la máquina, la cargas con el surtido más probable y conectas el pago con tarjeta.'],
+        ['Venta sola', 'El cliente compra a cualquier hora. La máquina registra qué se vende y cuándo.'],
+        ['Reponer y recaudar', 'Pasas en ruta cada pocos días: repones, retiras caducados, limpias y recaudas.'],
+        ['Ajustar', 'Cambias lo que no sale, amplías lo que se agota y liquidas la comisión del sitio.'],
+      ],
+      cuentas: {
+        t: 'Un mes de una máquina de snacks y bebidas en una nave con turnos',
+        precio: 1000,
+        partes: [['Coste del producto', 450], ['Comisión de la ubicación (10 %)', 100], ['Caducados y robos', 30], ['Ruta: gasolina y tu tiempo', 120], ['Pago con tarjeta y datos', 30], ['Máquina prorrateada', 80], ['Seguro y averías', 30]],
+        nota: 'Ejemplo orientativo, sin IVA. Supone unas 650 ventas a 1,55 €, una máquina usada de 4.000 € pagada en cinco años y tu tiempo en ruta a 15 € la hora. Quedan unos 160 €.',
+      },
+      semana: [
+        ['Lunes', 'Ver en el panel las ventas de cada máquina y preparar la carga de cada ruta.'],
+        ['Martes y jueves', 'Ruta de reposición: cargar, limpiar, retirar caducados y revisar el lector de tarjetas.'],
+        ['Miércoles', 'Compras al mayorista y visitas a posibles ubicaciones nuevas.'],
+        ['Cualquier día', 'Avisos de avería o máquina vacía. Cuanto antes vayas, menos ventas pierdes.'],
+      ],
+      errores: [
+        'Aceptar una ubicación porque suena bien sin preguntar cuántas personas pasan y a qué horas.',
+        'Poner una máquina lejos de las demás: cada visita cuesta lo mismo y vende menos.',
+        'Llenarla de lo que te gusta a ti en vez de lo que se vende allí.',
+        'No pactar por escrito comisión y duración: te pueden echar justo cuando ya es rentable.',
+      ],
+      numeros: [
+        ['Ventas por máquina y día', 'Orientación propia: compáralas entre ubicaciones y retira las que no pagan reposición y comisión.'],
+        ['Margen tras comisión y caducados', 'Lo que queda de cada euro vendido. Decide si sigues o no en un sitio.'],
+        ['Visitas de reposición al mes', 'Menos visitas con la máquina igual de surtida es ahorro directo. Usa los datos del lector.'],
+      ],
+    },
     primerPaso: 'Visita diez empresas con turnos o naves de tu zona sin cafetería y pregunta si aceptarían una máquina. Con dos síes, compra una máquina usada y mide ventas un mes antes de comprar la segunda.',
     simulador: null, articulos: ['punto-equilibrio', 'costes-fijos-variables', 'negociar', 'control-costes'],
     refs: [hoy('Interempresas: Domino’s instala sus primeras máquinas de vending 24/7 en España (27-7-2026)', 'https://www.interempresas.net/Estaciones-servicio/659791-Domino-s-instala-dos-estaciones-servicio-sus-primeras-maquinas-vending-24-7-Espana.html')],
@@ -312,6 +581,44 @@ export default [
     ejemplos: [
       { nombre: 'Kogi BBQ', detalle: 'Camión de tacos coreanos de Los Ángeles fundado en 2008, con el chef Roy Choi. Anunciaba su ubicación en Twitter y en 2009 ya tenía 36.000 seguidores; Newsweek lo llamó el primer restaurante viral. Llegó a cinco camiones y luego abrió locales fijos.', ref: 0 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Eventos privados y bodas', r: 'Te contratan por un precio cerrado por invitado o por servicio. Sabes cuánto cobras antes de encender la plancha.', inv: [15000, 50000], margen: 'El más seguro: precio pactado', cobro: 'Señal al reservar y el resto antes del evento.', stock: 'Compra exacta para los invitados confirmados', riesgo: 'Cancelaciones y temporada concentrada en primavera y verano. Deja por escrito qué pasa con la señal.', para: 'Quien vende bien en persona y tiene un plato que encaja en celebraciones.' },
+        { n: 'Festivales y mercados', r: 'Pagas un canon fijo o un porcentaje y vendes al público. Mucho volumen si el evento funciona; pérdidas si no.', inv: [15000, 60000], margen: 'De muy bueno a negativo', cobro: 'Efectivo y tarjeta; en algunos festivales, pulseras que el organizador liquida días después.', stock: 'Mucho producto previsto: riesgo de sobrante', riesgo: 'Lluvia, poco público o demasiados puestos. Un canon alto con mala afluencia se lleva el mes.', para: 'Quien soporta la incertidumbre y sirve rápido.' },
+        { n: 'Ubicación fija con licencia', r: 'Un sitio autorizado (polígono, playa, recinto privado) con horario fijo. Clientela habitual y menos viajes.', inv: [20000, 60000], margen: 'Medio y estable', cobro: 'Venta diaria; pagas tasa municipal o alquiler del espacio.', stock: 'Compras regulares, como un bar pequeño', riesgo: 'Licencias escasas y lentas. Si cambia la ordenanza o el sitio pierde paso, te quedas sin negocio.', para: 'Quien quiere rutina y no viajar cada fin de semana.' },
+        { n: 'Catering desde el obrador', r: 'Entre eventos, usas la cocina para menús de empresa, encargos o producto para bares.', inv: [10000, 30000], margen: 'Bueno: se cocina por encargo', cobro: 'Factura a empresas o pago al recoger el encargo.', stock: 'Por encargo, sin sobrante', riesgo: 'Camión y catering compiten por tu tiempo. El obrador necesita registro sanitario.', para: 'Quien quiere llenar el invierno y los días entre semana.' },
+      ],
+      ciclo: [
+        ['Conseguir la fecha', 'Te inscribes en un festival y pagas canon, o un cliente te contrata y cobras señal.'],
+        ['Preparar', 'Compras y preparación en el obrador uno o dos días antes, según el público esperado.'],
+        ['Montaje', 'Llegas horas antes, conectas luz y agua si hay, y montas. Permisos y extintor a mano.'],
+        ['Servicio', 'Platos en pocos minutos: una cola larga espanta clientes. Cobro al momento.'],
+        ['Cierre y cuentas', 'Recoges, limpias, decides qué hacer con lo sobrante y apuntas ventas y costes del día.'],
+      ],
+      cuentas: {
+        t: 'Un día de festival con 300 raciones a 10 €',
+        precio: 3000,
+        partes: [['IVA (10 %)', 272.7], ['Canon del festival', 400], ['Materia prima y envases', 900], ['Dos ayudantes', 300], ['Gasolina y generador', 80], ['Seguro y vehículo prorrateados', 150], ['Sobrante y merma', 100]],
+        nota: 'Ejemplo orientativo. Supone buen tiempo, canon fijo de 400 € y dos ayudantes 12 horas. Quedan unos 800 € por dos días tuyos; con la mitad de público, pierdes dinero.',
+      },
+      semana: [
+        ['Lunes y martes', 'Papeleo: solicitudes de festivales, presupuestos para bodas y empresas, permisos.'],
+        ['Miércoles y jueves', 'Compras, preparación en el obrador y revisión del vehículo y la cocina.'],
+        ['Viernes a domingo', 'Eventos: montaje, muchas horas de servicio, cierre y viaje de vuelta.'],
+        ['Fuera de temporada', 'Catering, encargos, reparaciones y cerrar el calendario del año siguiente.'],
+      ],
+      errores: [
+        'Comprar el camión antes de saber qué permite tu ayuntamiento y en qué eventos puedes entrar.',
+        'Pagar un canon alto en un evento nuevo sin preguntar cuánta gente fue el año anterior.',
+        'Carta larga y platos lentos: la cola se va al puesto de al lado.',
+        'No cobrar señal en eventos privados y quedarte con la compra hecha si cancelan.',
+      ],
+      numeros: [
+        ['Raciones por hora en el pico', 'Tu capacidad real. Si es baja, simplifica la carta antes de buscar más eventos.'],
+        ['Ventas menos canon por evento', 'Apúntalo en cada uno y repite solo los que dejan dinero.'],
+        ['Peso de los eventos privados', 'Orientación propia: que lleguen a un tercio de lo facturado da estabilidad frente al mal tiempo.'],
+      ],
+    },
     primerPaso: 'Antes de mirar furgonetas, pide en tu ayuntamiento qué permite la ordenanza y llama a tres organizadores de eventos para saber cánones y fechas. Haz un evento con carpa alquilada y mide ventas.',
     simulador: null, articulos: ['punto-equilibrio', 'validar-ideas', 'flujo-caja', 'costes-fijos-variables'],
     refs: [
@@ -351,6 +658,44 @@ export default [
       { nombre: 'Cocinas fantasma en Madrid y Barcelona', detalle: 'Según El Salto (2021), Barcelona suspendió un año las licencias de cocinas fantasma tras protestas vecinales por humos y motos. Empresas como Cooklane planeaban naves de 20 a 40 cocinas. En una calle de Madrid los vecinos contaban hasta 80 motos de reparto en horas punta.', ref: 1 },
       { nombre: 'CloudKitchens', detalle: 'Empresa de cocinas compartidas para restaurantes de reparto, controlada por Travis Kalanick (cofundador de Uber) desde 2018. Llegó a una valoración estimada de 15.000 millones en 2021 y en 2023 cerró varias sedes y despidió personal para recortar costes.', ref: 0 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Marca propia solo en apps', r: 'Cocina en un local barato y venta solo por plataformas de reparto. Se arranca rápido y el margen es estrecho.', inv: [15000, 50000], margen: 'Estrecho tras la comisión', cobro: 'La app cobra al cliente y te paga cada semana o quincena, ya descontada la comisión.', stock: 'Producto fresco y envases', riesgo: 'Si la app te baja en la lista, los pedidos desaparecen de un día para otro.', para: 'Quien tiene un plato que viaja bien y experiencia en cocina.' },
+        { n: 'Puesto en cocina compartida', r: 'Alquilas una cocina equipada en una nave con otras marcas. Sin obra ni licencia propia, pero con cuota mensual.', inv: [8000, 25000], margen: 'Estrecho: cuota fija alta', cobro: 'Pago de la app menos comisión; tú pagas la cuota a la nave.', stock: 'Producto y envases', riesgo: 'Permanencia y una cuota que sigue aunque bajen los pedidos.', para: 'Quien quiere probar deprisa sin obra.' },
+        { n: 'Marca virtual de un restaurante', r: 'Un bar o restaurante usa su cocina en horas flojas para una segunda carta solo para reparto.', inv: [1000, 8000], margen: 'Bueno: local y plantilla ya pagados', cobro: 'Pago de la app menos comisión.', stock: 'Aprovecha el género del restaurante', riesgo: 'Saturar la cocina en horas punta y empeorar la sala, que es la que paga el alquiler.', para: 'Restaurantes con horas flojas que quieren sacar más de su cocina.' },
+        { n: 'Pedido directo y oficinas', r: 'Web o WhatsApp propios y menús para empresas. Sin comisión de app, pero repartes tú o pagas a quien reparta.', inv: [5000, 20000], margen: 'Bueno con pedidos grandes', cobro: 'Pago online al pedir o factura mensual a la empresa.', stock: 'Compras por encargo', riesgo: 'Captar fuera de la app cuesta, y el reparto propio da trabajo y problemas.', para: 'Quien ya tiene clientes que repiten y quiere más margen.' },
+      ],
+      ciclo: [
+        ['Pedido', 'El cliente encuentra tu marca en la app, elige y paga allí. El pedido te llega a una tableta.'],
+        ['Preparación', 'Tienes pocos minutos para cocinar y envasar. La app mide tus tiempos y te coloca según ellos.'],
+        ['Entrega', 'Un repartidor lo recoge. Si llega frío o tarde, la mala reseña es para ti.'],
+        ['Liquidación', 'La app te paga lo vendido menos comisión, promociones y reembolsos.'],
+        ['Repetición', 'Una tarjeta en la bolsa invita a pedir directo la próxima vez, sin comisión.'],
+      ],
+      cuentas: {
+        t: 'Un pedido de 25 € por una app de reparto',
+        precio: 25,
+        partes: [['IVA (10 %)', 2.27], ['Comisión de la app (30 %)', 7.5], ['Comida y merma', 6.5], ['Envases y bolsa', 1.2], ['Personal prorrateado', 3.5], ['Alquiler y suministros', 1.8]],
+        nota: 'Ejemplo orientativo. Supone una comisión del 30 % sobre el precio, sin promociones pagadas por ti, y unos 1.500 pedidos al mes. Quedan unos 2,20 €: un descuento del 10 % se lo lleva todo.',
+      },
+      semana: [
+        ['Mañanas', 'Recibir género, preparar bases y porcionar. En reparto, cada plato debe salir en minutos.'],
+        ['Mediodía y noche', 'Picos de pedidos a la hora de comer y de cenar. Viernes y fines de semana, más.'],
+        ['Lunes', 'Revisar en el panel de cada app ventas, valoraciones, tiempos y reembolsos.'],
+        ['Cada liquidación', 'Cuadrar lo pagado por las apps con tus pedidos: descuentos y reclamaciones se cuelan.'],
+      ],
+      errores: [
+        'Poner en la app el mismo precio que en sala sin contar la comisión.',
+        'Aceptar promociones de la plataforma sin calcular quién las paga.',
+        'Elegir platos que llegan blandos o fríos: baja la nota y la app te esconde.',
+        'Abrir varias marcas virtuales antes de que la primera funcione.',
+      ],
+      numeros: [
+        ['Margen por pedido tras comisión', 'Lo que queda de cada pedido. Multiplícalo por tus pedidos del mes y compáralo con los gastos fijos.'],
+        ['Pedidos directos sobre el total', 'Orientación propia: cada pedido que pasa de la app a tu canal recupera la comisión entera.'],
+        ['Nota y tiempo de preparación', 'Lo que mira la app para colocarte. Revísalo cada semana.'],
+      ],
+    },
     primerPaso: 'Toma tu plato estrella y calcula su margen después de la comisión de una app de reparto. Si sale positivo, véndelo dos semanas desde la cocina de un bar conocido en horas libres antes de alquilar nada.',
     simulador: null, articulos: ['margen', 'unit-economics', 'costes-fijos-variables', 'fidelizar'],
     refs: [
@@ -390,6 +735,44 @@ export default [
     ejemplos: [
       { nombre: 'WeWork', detalle: 'Llegó a valorarse en 47.000 millones de dólares en 2019 con un modelo de alquileres largos y cuotas cortas. En 2023 dedicaba más del 80 % de sus ingresos a rentas e intereses y en noviembre se declaró en quiebra. Al reorganizarse canceló contratos en unas 160 de sus 450 sedes.', ref: 0 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Coworking de barrio', r: 'Espacio de 20 a 40 puestos en un barrio o ciudad mediana, con comunidad local. Alquiler moderado y clientes autónomos de la zona.', inv: [30000, 90000], margen: 'Medio, según ocupación', cobro: 'Cuota mensual domiciliada y bonos de días.', stock: 'Sin stock: café y material', riesgo: 'Pocos clientes posibles en la zona: con diez bajas, el alquiler pesa mucho.', para: 'Quien vive en la zona y quiere crear comunidad.' },
+        { n: 'Despachos para equipos', r: 'Más despachos cerrados que mesas abiertas. Contratos de seis a doce meses con pequeñas empresas.', inv: [60000, 250000], margen: 'Más alto por metro y estable', cobro: 'Cuota mensual por despacho, con fianza y permanencia.', stock: 'Sin stock', riesgo: 'Obra más cara, y un equipo grande que se va deja varios despachos vacíos a la vez.', para: 'Quien tiene capital y contactos con empresas.' },
+        { n: 'Coworking de nicho', r: 'Pensado para un tipo de profesional: estudio de fotos, consultas por horas, sala de grabación o zona infantil.', inv: [40000, 150000], margen: 'Alto en servicios especiales', cobro: 'Cuota y alquiler por horas de salas equipadas.', stock: 'Equipamiento especial', riesgo: 'Público más pequeño: si el nicho no llena, el equipo especial no sirve para otra cosa.', para: 'Quien pertenece a ese nicho y lo conoce por dentro.' },
+        { n: 'Gestión con reparto de ingresos', r: 'El dueño del edificio pone el local y tú lo gestionas a cambio de una parte de los ingresos, sin renta fija.', inv: [10000, 50000], margen: 'Menor, sin alquiler fijo', cobro: 'Cobras a los clientes y repartes con el propietario lo pactado.', stock: 'Sin stock', riesgo: 'Dependes de un acuerdo que el propietario puede no renovar.', para: 'Quien sabe llenar espacios y no quiere firmar diez años de alquiler.' },
+      ],
+      ciclo: [
+        ['Descubrimiento', 'El autónomo busca «coworking cerca» o se lo recomienda alguien, y pide visita.'],
+        ['Día de prueba', 'Gratis o barato. Se queda si internet va bien, hay silencio y gente con quien hablar.'],
+        ['Alta', 'Contrato mensual, fianza y domiciliación. Llave, acceso y presentación a dos miembros.'],
+        ['Uso diario', 'Trabaja, reserva salas y usa la dirección fiscal. Tú cuidas limpieza, café y eventos.'],
+        ['Seguir o irse', 'Se queda por la comunidad o se va con un mes de aviso. Pregunta siempre el motivo.'],
+      ],
+      cuentas: {
+        t: 'Un mes de un coworking de 40 puestos con 30 ocupados',
+        precio: 6300,
+        partes: [['Alquiler (400 m²)', 2800], ['Limpieza', 600], ['Luz, clima e internet', 700], ['Recepción media jornada', 900], ['Café, agua y material', 200], ['Seguro, gestoría y programas', 300], ['Mobiliario prorrateado', 250]],
+        nota: 'Ejemplo orientativo, sin IVA. Supone 30 puestos a 180 €, salas y domiciliaciones por 900 € y que la gestión la haces tú. Quedan 550 €; con los 40 puestos llenos, unos 2.350 €.',
+      },
+      semana: [
+        ['Lunes', 'Revisar altas, bajas, recibos devueltos y reservas de salas.'],
+        ['Cada día', 'Abrir, comprobar que internet y café funcionan, recibir visitas y paquetes.'],
+        ['Miércoles', 'Enseñar el espacio a interesados y llamar a empresas con equipos en remoto.'],
+        ['Jueves por la tarde', 'Actividad de la comunidad: desayuno, charla o presentación de un miembro.'],
+      ],
+      errores: [
+        'Abrir todo el espacio de golpe y pagar obra y muebles de puestos que tardarán un año en llenarse.',
+        'Firmar un alquiler largo sin meses de carencia ni salida anticipada.',
+        'Competir solo en precio con la cafetería de al lado en vez de con comunidad y servicios.',
+        'Descuidar internet: un día de caída y se van los que más pagan.',
+      ],
+      numeros: [
+        ['Ocupación', 'Puestos y despachos pagados entre disponibles. Calcula con qué porcentaje cubres gastos.'],
+        ['Alquiler sobre ingresos', 'Orientación propia: si pasa del 50 % de lo que facturas, el margen es muy frágil.'],
+        ['Meses medios de permanencia', 'Cuánto dura un cliente. Más comunidad, más meses.'],
+      ],
+    },
     primerPaso: 'Alquila por días una sala en un espacio existente y ofrece puestos a diez autónomos de tu zona durante un mes. Si pagan y repiten, busca local con contrato flexible y empieza pequeño.',
     simulador: null, articulos: ['punto-equilibrio', 'costes-fijos-variables', 'retencion-clientes', 'flujo-caja'],
     refs: [hoy('Wikipedia: WeWork', 'https://en.wikipedia.org/wiki/WeWork')],
@@ -426,6 +809,46 @@ export default [
     ejemplos: [
       { nombre: 'Sonder', detalle: 'Empresa que alquilaba edificios y pisos enteros para explotarlos como apartamentos turísticos. Llegó a valer 1.300 millones de dólares en 2020 y firmó con Marriott en 2024. Marriott rompió el acuerdo en noviembre de 2025 y Sonder cerró de golpe y pidió la liquidación esa misma semana.', ref: 0 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Gestión integral por comisión', r: 'Te ocupas de todo: anuncio, precios, llegadas, limpieza y averías. Cobras un porcentaje de lo que ingresa el piso.', inv: [1000, 8000], margen: 'Tu comisión menos tus horas', cobro: 'Comisión facturada al propietario cada mes sobre las reservas cobradas.', stock: 'Sin stock: ropa de cama y productos', riesgo: 'Pisos sin licencia válida y responder ante daños o quejas vecinales.', para: 'Quien vive en zona turística y es muy organizado.' },
+        { n: 'Solo llegadas y limpieza', r: 'El propietario lleva anuncio y precios; tú haces entradas, limpieza y lavandería por tarifa fija.', inv: [500, 4000], margen: 'Bajo por estancia, estable', cobro: 'Tarifa por estancia al propietario o al huésped.', stock: 'Ropa de cama y productos', riesgo: 'Muchas salidas el mismo día y un equipo de limpieza difícil de mantener.', para: 'Quien empieza y quiere aprender sin responder de lo que ingresa el piso.' },
+        { n: 'Alquiler de media estancia', r: 'De uno a once meses para estudiantes o trabajadores, con contrato de temporada, donde el turístico está limitado.', inv: [1000, 5000], margen: 'Comisión menor, menos trabajo', cobro: 'Comisión mensual o una mensualidad por contrato firmado.', stock: 'Sin stock', riesgo: 'La normativa también se endurece, e inquilinos que alargan la estancia.', para: 'Quien busca estabilidad en zonas sin licencias turísticas nuevas.' },
+        { n: 'Subarriendo', r: 'Alquilas pisos y los explotas como turísticos. Te quedas todo el ingreso, pero pagas la renta haya huéspedes o no.', inv: [8000, 30000], margen: 'Alto en temporada, negativo en baja', cobro: 'Ingresos de las plataformas; pagas renta fija al dueño.', stock: 'Muebles y equipamiento del piso', riesgo: 'El error de Sonder: rentas fijas e ingresos variables. Muchos contratos y comunidades lo prohíben.', para: 'Solo con colchón amplio, permiso por escrito y licencia comprobada.' },
+      ],
+      ciclo: [
+        ['Captar el piso', 'Propietario sin tiempo. Revisas licencia y estado, y das una previsión de ingresos prudente.'],
+        ['Poner a punto', 'Fotos, anuncio, cerradura electrónica, guía para el huésped y precios por temporada.'],
+        ['Reserva', 'El huésped reserva y paga en la plataforma. Respondes dudas y registras sus datos como exige la ley.'],
+        ['Estancia', 'Llegada con código, mensajes y averías a cualquier hora. Lo rápido que resuelvas define la reseña.'],
+        ['Salida y limpieza', 'Limpieza, lavandería y revisión de daños antes de la siguiente llegada.'],
+        ['Liquidación', 'Cada mes, informe al propietario con ingresos, gastos y tu comisión.'],
+      ],
+      cuentas: {
+        t: 'Un mes de un piso gestionado con 2.000 € de reservas',
+        precio: 700,
+        partes: [['Limpiezas (6 salidas)', 210], ['Lavandería', 90], ['Productos y reposición', 40], ['Programa y cerradura', 35], ['Seguro prorrateado', 15], ['Incidencias y desplazamientos', 50]],
+        nota: 'Ejemplo orientativo, sin IVA. Tus ingresos: comisión del 20 % (400 €) y seis limpiezas cobradas a 50 €, subcontratadas a 35 €. Quedan 260 € por piso antes de tus horas.',
+      },
+      semana: [
+        ['Lunes', 'Revisar precios de las próximas semanas según ocupación y eventos de la ciudad.'],
+        ['Cada día', 'Mensajes de huéspedes, registro de viajeros y limpiezas según las salidas.'],
+        ['Viernes y domingo', 'Picos de entradas y salidas: limpiezas a contrarreloj entre la salida y la llegada.'],
+        ['Final de mes', 'Informe y liquidación a cada propietario. Buscar un piso nuevo en la misma zona.'],
+      ],
+      errores: [
+        'Gestionar pisos sin comprobar que tienen licencia o registro válidos.',
+        'Prometer al propietario ingresos de temporada alta todo el año.',
+        'Aceptar pisos repartidos por toda la ciudad: las limpiezas se comen el día.',
+        'Tener una sola persona de limpieza y nadie que la sustituya en agosto.',
+      ],
+      numeros: [
+        ['Ocupación del mes', 'Noches vendidas entre disponibles. Compárala con pisos parecidos de la zona.'],
+        ['Precio medio por noche', 'Mucha ocupación barata puede dejar menos que ocupación media bien cobrada.'],
+        ['Nota media de reseñas', 'Orientación propia: si baja de 4,7 sobre 5, revisa limpieza y mensajes antes de que caigan las reservas.'],
+        ['Horas por piso al mes', 'Mídelas: si un piso pide el doble que otros, sube la comisión o déjalo.'],
+      ],
+    },
     primerPaso: 'Comprueba qué exige tu municipio para un piso turístico o de temporada. Gestiona gratis o barato un piso de un conocido durante tres meses y apunta horas, incidencias y reseñas.',
     simulador: 'agencia', articulos: ['procesos', 'generar-confianza', 'externalizacion', 'gestion-proveedores'],
     refs: [hoy('Wikipedia: Sonder Holdings', 'https://en.wikipedia.org/wiki/Sonder_Holdings')],
@@ -461,6 +884,45 @@ export default [
     ejemplos: [
       { nombre: 'Bluespace', detalle: 'Cadena de trasteros que compra naves y las convierte en centros. En julio de 2026 adquirió una de 10.000 metros cuadrados en Aldaia (Valencia). Según la OCU (mayo de 2026), uno de sus trasteros de 4 m² en Madrid costaba 248 € al mes, frente a 99 € del más barato comparado.', ref: 0 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Local alquilado y dividido', r: 'Alquilas un bajo o nave, levantas trasteros y los realquilas. Menos inversión; el margen depende de tu contrato.', inv: [30000, 100000], margen: 'Medio, según la renta', cobro: 'Cuota mensual domiciliada con fianza.', stock: 'Sin stock: candados y cajas para vender', riesgo: 'Un contrato de alquiler más corto que el tiempo que tarda en pagarse la obra.', para: 'Quien quiere empezar sin comprar inmueble.' },
+        { n: 'Nave o local en propiedad', r: 'Compras el inmueble y lo conviertes. Mucha inversión, pero ganas renta y la posible revalorización.', inv: [150000, 400000], margen: 'Alto una vez lleno', cobro: 'Cuota mensual; el inmueble se paga con hipoteca o capital propio.', stock: 'Sin stock', riesgo: 'Capital inmovilizado y un llenado lento al principio.', para: 'Quien tiene capital o financiación y piensa a largo plazo.' },
+        { n: 'Pocas unidades en garaje o sótano', r: 'Plazas o sótanos sin uso convertidos en unos pocos trasteros para el edificio o el barrio.', inv: [15000, 40000], margen: 'Alto: el espacio ya existe', cobro: 'Cuota mensual por transferencia o domiciliación.', stock: 'Sin stock', riesgo: 'Permisos de la comunidad y del ayuntamiento, y medidas contra incendios.', para: 'Propietarios de espacios que hoy no rinden.' },
+        { n: 'Guardamuebles con recogida', r: 'Recoges las cosas del cliente y las guardas en contenedores en un almacén. Cobras por volumen y por transporte.', inv: [30000, 120000], margen: 'Medio: el transporte da trabajo', cobro: 'Cuota mensual por metro cúbico y transporte aparte.', stock: 'Sin stock: contenedores y camión', riesgo: 'Daños en el traslado y un almacén que hay que llenar igualmente.', para: 'Quien viene de mudanzas o logística.' },
+      ],
+      ciclo: [
+        ['Búsqueda', 'El cliente busca «trasteros cerca» con prisa: mudanza, obra o falta de sitio. Compara precio y acceso.'],
+        ['Reserva y contrato', 'Elige tamaño en la web, firma el contrato digital y paga primer mes y fianza.'],
+        ['Acceso', 'Recibe un código o app y entra cuando quiere. Cámaras y alarma vigilan.'],
+        ['Cobro mensual', 'Domiciliado, con avisos automáticos si falla un recibo.'],
+        ['Salida o impago', 'Avisa y vacía. Si deja de pagar, sigues lo que diga el contrato: nunca vacíes por tu cuenta.'],
+      ],
+      cuentas: {
+        t: 'Un mes de un centro alquilado con 68 de 80 trasteros ocupados',
+        precio: 5440,
+        partes: [['Alquiler del local', 1800], ['Préstamo de la obra', 1300], ['Luz, alarma y cámaras', 250], ['Limpieza y mantenimiento', 200], ['Seguros', 150], ['Anuncios y mapas', 200], ['Programa y gestoría', 150]],
+        nota: 'Ejemplo orientativo, sin IVA. Supone 80 € por trastero y una obra de 70.000 € financiada a cinco años, casi sin personal. Quedan 1.390 €; al 50 % de ocupación no cubres gastos.',
+      },
+      semana: [
+        ['Lunes', 'Revisar recibos fallidos, reservas nuevas y trasteros libres por tamaño.'],
+        ['Martes y jueves', 'Visita al centro: limpieza y revisión de puertas, luces y cámaras.'],
+        ['Cada día', 'Contestar llamadas y reservas. Quien busca trastero suele querer entrar ese mismo día.'],
+        ['Final de mes', 'Ajustar precios: subir los tamaños llenos y promocionar los vacíos.'],
+      ],
+      errores: [
+        'Firmar un alquiler de cinco años para una obra que tarda ocho en pagarse.',
+        'Hacer todos los trasteros del mismo tamaño sin mirar qué se pide en la zona.',
+        'Dar descuentos fuertes para llenar y no poder subirlos después.',
+        'Abrir sin un contrato que regule impagos y contenido abandonado.',
+      ],
+      numeros: [
+        ['Ocupación por metros', 'Metros alquilados entre disponibles. Calcula con qué porcentaje cubres gastos.'],
+        ['Meses hasta llenar', 'Orientación propia: cuenta con uno o dos años para pasar del 80 % y ten caja para ese tiempo.'],
+        ['Precio por metro frente a la zona', 'Compáralo cada trimestre llamando a la competencia.'],
+        ['Recibos impagados', 'Orientación propia: si pasan del 3-5 % de los trasteros, revisa contratos y fianzas.'],
+      ],
+    },
     primerPaso: 'Llama a cinco centros de trasteros de tu zona preguntando por disponibilidad y precio de 4 m². Si casi todos están llenos, busca un local barato y calcula cuántos trasteros caben y cuánto tardarías en cubrir costes.',
     simulador: null, articulos: ['punto-equilibrio', 'rentabilidad', 'analisis-mercado', 'roi'],
     refs: [
@@ -500,6 +962,46 @@ export default [
     ejemplos: [
       { nombre: 'Aquí tu Reforma', detalle: 'Red española de reformistas con licencia de marca, nacida en 2019. Ofrecía precio y plazo por contrato, indemnización por cada día de retraso y dos años de garantía. Según Alimarket, en septiembre de 2019 tenía 32 franquicias en Madrid, Barcelona y Valencia.', ref: 0 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Baños y cocinas cerrados', r: 'Paquetes con precio por tipo y metros. Obras de una a tres semanas, fáciles de repetir y de presupuestar.', inv: [5000, 20000], margen: 'Medio y previsible', cobro: 'Señal al firmar, pagos por fases y el último a la entrega.', stock: 'Sin stock: material comprado por obra', riesgo: 'Sorpresas ocultas (tuberías, suelos) que no estaban en el precio cerrado.', para: 'Quien quiere repetir un proceso y crecer con equipos.' },
+        { n: 'Reformas integrales de pisos', r: 'Pisos enteros para compradores o inversores. Ticket alto, obras de dos a cuatro meses y muchos gremios.', inv: [10000, 50000], margen: 'Más euros, más riesgo', cobro: 'Pagos por fases; a veces el cliente depende de un préstamo.', stock: 'Sin stock, pero adelantas material', riesgo: 'Un retraso arrastra a todos los gremios, y adelantas dinero si las fases de pago no van ajustadas.', para: 'Quien sabe coordinar y tiene caja para adelantar.' },
+        { n: 'Pequeñas reparaciones', r: 'Arreglos de horas o de un día: pintura, puertas, humedades. Muchos clientes, ticket bajo y cobro inmediato.', inv: [2000, 8000], margen: 'Alto por hora, poco volumen', cobro: 'Al acabar, con una tarifa mínima por visita.', stock: 'Material básico en la furgoneta', riesgo: 'Muchos desplazamientos y clientes que regatean trabajos pequeños.', para: 'Quien empieza y quiere caja rápida y reseñas.' },
+        { n: 'Mantenimiento para empresas', r: 'Acuerdo con administradores de fincas, tiendas o inmobiliarias para obras pequeñas que se repiten.', inv: [3000, 15000], margen: 'Medio y estable', cobro: 'Factura por trabajo o cuota, a 30-60 días.', stock: 'Sin stock', riesgo: 'Cobros lentos y depender de pocos administradores.', para: 'Quien prefiere volumen estable a obras grandes.' },
+      ],
+      ciclo: [
+        ['Contacto', 'Llega por recomendación, ficha de Google o plataforma. Pide visita y presupuesto.'],
+        ['Visita y medición', 'Mides, haces fotos y preguntas qué quiere y cuánto piensa gastar.'],
+        ['Presupuesto y contrato', 'Partida por partida, con plazo, pagos por fases y lo que no incluye. Firma y señal.'],
+        ['Obra', 'Gremios en orden y fotos del avance cada semana. Los cambios, por escrito y con precio.'],
+        ['Entrega y cobro', 'Repaso con el cliente, último pago y garantía por escrito.'],
+        ['Reseña y postventa', 'Fotos de antes y después, reseña y una llamada a los tres meses.'],
+      ],
+      cuentas: {
+        t: 'La reforma completa de un baño por 8.000 € sin IVA',
+        precio: 8000,
+        partes: [['Materiales y sanitarios', 2400], ['Albañil y peón', 2000], ['Fontanero y electricista', 900], ['Escombros y contenedor', 300], ['Imprevistos (5 %)', 400], ['Seguro, vehículo y gestión', 400], ['Visitas que no se cierran', 300]],
+        nota: 'Ejemplo orientativo. Supone un baño de unos 5 m², diez días de obra, gremios a precio cerrado y una de cada tres visitas convertida en obra. Quedan 1.300 €, tu sueldo incluido.',
+      },
+      semana: [
+        ['Lunes temprano', 'Pasar por cada obra y confirmar gremios y material de la semana.'],
+        ['Mañanas', 'Coordinar obras: resolver dudas, recibir material y revisar calidad.'],
+        ['Tardes', 'Visitas para presupuestar y redactarlos. Mandar al cliente fotos del avance.'],
+        ['Viernes', 'Cobrar fases, pagar gremios y planificar la semana siguiente.'],
+      ],
+      errores: [
+        'Presupuestar a ojo y sin partida de imprevistos.',
+        'Aceptar cambios de palabra durante la obra y no poder cobrarlos después.',
+        'Empezar dos obras a la vez con los mismos gremios.',
+        'Dejar un último pago muy grande: el cliente lo retrasa con cualquier excusa.',
+      ],
+      numeros: [
+        ['Presupuestos aceptados', 'Orientación propia: si aceptan menos de uno de cada cinco, revisa precio o a quién visitas.'],
+        ['Desvío de coste por obra', 'Coste real frente a presupuestado. Apúntalo en cada obra y corrige tus tablas de precios.'],
+        ['Días de retraso', 'Mídelos: cumplir el plazo es tu mejor publicidad.'],
+        ['Margen por tipo de obra', 'Calcúlalo obra a obra, no a final de año. Te dice qué trabajos te convienen.'],
+      ],
+    },
     primerPaso: 'Haz un presupuesto cerrado de un baño completo con tus gremios y apunta cada coste real al hacerlo. Ofrece las tres primeras obras con plazo por contrato y pide reseña con fotos al acabar.',
     simulador: 'agencia', articulos: ['presentar-propuesta', 'establecer-precios', 'gestion-proveedores', 'recomendaciones'],
     refs: [hoy('Alimarket: Aquí tu Reforma cierra su primera ronda (6-9-2019)', 'https://www.alimarket.es/construccion/noticia_amp/302575/aqui-tu-reforma-cierra-la-primera-ronda-financiera-para-impulsar-su-expansion')],
@@ -536,6 +1038,44 @@ export default [
     ejemplos: [
       { nombre: 'Clavería Servicios', detalle: 'Empresa de Binéfar (Huesca) con más de 40 años alquilando plataformas, maquinaria y camiones grúa, con más de 3.000 equipos. Facturó 16,37 millones en 2024, un 33 % más. Kiloutou la compró en enero de 2026: era su quinta compra en 15 meses.', ref: 0 },
     ],
+    dentro: {
+      variantes: [
+        { n: 'Maquinaria de obra', r: 'Mini excavadoras, plataformas, compactadoras. Equipos caros con clientes profesionales que repiten.', inv: [60000, 200000], margen: 'Alto si sale muchos días', cobro: 'Por día o semana, con fianza; empresas a 30 días.', stock: 'Flota de máquinas', riesgo: 'Equipos parados en meses flojos y daños por mal uso.', para: 'Quien conoce el sector de la construcción.' },
+        { n: 'Material de eventos', r: 'Carpas, mesas, sillas, sonido. Alquiler para bodas, fiestas y empresas, casi siempre con montaje.', inv: [15000, 60000], margen: 'Bueno con montaje incluido', cobro: 'Señal al reservar y el resto antes del evento.', stock: 'Material voluminoso: necesitas almacén', riesgo: 'Todo se concentra en fines de semana de buen tiempo y el material se desgasta rápido.', para: 'Quien está cerca del mundo de los eventos.' },
+        { n: 'Deporte y ocio', r: 'Bicis, kayaks, esquí: muchos alquileres cortos a turistas y particulares en zonas de ocio.', inv: [10000, 40000], margen: 'Alto por equipo que sale mucho', cobro: 'Pago por adelantado en la web o en el mostrador, con fianza.', stock: 'Flota de equipos y repuestos', riesgo: 'Temporada y meteorología; roturas y robos.', para: 'Quien vive en una zona turística o deportiva.' },
+        { n: 'Equipo técnico', r: 'Cámaras, iluminación, herramienta especial: equipos de mucho valor para profesionales y rodajes.', inv: [15000, 80000], margen: 'Alto por día', cobro: 'Por día, con fianza alta o seguro.', stock: 'Equipos caros y pequeños', riesgo: 'Se quedan anticuados rápido y son fáciles de robar.', para: 'Quien conoce bien ese oficio y a sus profesionales.' },
+      ],
+      ciclo: [
+        ['Reserva', 'El cliente pide disponibilidad y precio por días. Reservas con sus datos y una fianza.'],
+        ['Entrega', 'Lo recoge o se lo llevas. Revisáis el equipo juntos y haces fotos.'],
+        ['Uso', 'Lo tiene unos días. Atiendes dudas y averías por teléfono.'],
+        ['Devolución', 'Revisión, limpieza y fotos. Cobras daños o retraso si los hay.'],
+        ['Mantenimiento', 'Revisión para que esté listo para el siguiente alquiler.'],
+      ],
+      cuentas: {
+        t: 'Un mes de una mini excavadora alquilada 12 días',
+        precio: 2120,
+        partes: [['Cuota del préstamo', 650], ['Mantenimiento y reparaciones', 200], ['Transporte: camión y horas', 240], ['Seguro', 80], ['Almacén prorrateado', 60]],
+        nota: 'Ejemplo orientativo, sin IVA. Supone 150 € al día, cuatro portes cobrados a 80 € y una máquina de 35.000 € financiada a cinco años. Quedan 890 €; con cinco días al mes, pierdes dinero.',
+      },
+      semana: [
+        ['Lunes', 'Entregas a obras que empiezan y recogida de lo alquilado el fin de semana.'],
+        ['Martes a jueves', 'Revisar y reparar lo devuelto, atender reservas y preparar presupuestos.'],
+        ['Viernes', 'Entregas para el fin de semana: eventos y particulares.'],
+        ['Cada mes', 'Revisar los días que ha salido cada equipo y decidir qué vender o comprar.'],
+      ],
+      errores: [
+        'Comprar equipos nuevos y caros antes de saber cuántos días saldrán.',
+        'Entregar sin fotos ni contrato y no poder cobrar los daños.',
+        'Tener muchos tipos de equipo distintos: muchos repuestos y poca ocupación.',
+        'Olvidar el transporte en el precio: es donde más se pierde.',
+      ],
+      numeros: [
+        ['Días alquilados por equipo al año', 'Compáralos con los días que necesita cada equipo para pagar cuota y mantenimiento.'],
+        ['Ingresos al año sobre coste', 'Orientación propia: si un equipo no recupera en un año un tercio de lo que costó, revisa precio o véndelo.'],
+        ['Daños cobrados sobre daños', 'Lo que recuperas de lo que se rompe. Si es poco, fallan tu contrato o tu revisión.'],
+      ],
+    },
     primerPaso: 'Pregunta a diez reformistas, organizadores de eventos o clubes qué equipo alquilan más y dónde. Compra uno de segunda mano del más pedido, anúncialo y apunta cuántos días sale en tres meses.',
     simulador: null, articulos: ['roi', 'economia-escala', 'punto-equilibrio', 'gestion-recursos'],
     refs: [hoy('Alimarket: Kiloutou adquiere Clavería Servicios (26-1-2026)', 'https://www.alimarket.es/construccion/noticia_amp/420494/kiloutou-adquiere-la-oscense-claveria-servicios')],

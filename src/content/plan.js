@@ -14,6 +14,11 @@ export const PLAN = {
   mentalidad: 'mentalidad-ganadora ambicion disciplina excelencia superacion responsabilidad-personal independencia largo-plazo constancia resiliencia diferenciarse valentia tolerancia-fracaso capacidad-ejecucion estandares-propios conversaciones-pendientes con-quien-compararte coste-hundido decision-o-resultado',
   productividad: 'por-que-procrastinamos resistencia-inicial empezar-tareas-dificiles mejorar-concentracion evitar-distracciones autodisciplina gestionar-energia mantener-constancia evitar-dispersion ambicion-sin-saturarse mentalidad-ejecucion actividad-o-progreso plan-semanal revision-semanal redes-sociales perfeccionismo empezar-sin-claridad',
   filosofia: 'mediocridad busqueda-excelencia valor-tiempo futuro-propio importancia-diferenciarse precio-comodidad paciencia independencia-economica disciplina-sin-motivacion querer-o-trabajar gente-dificil lo-que-no-me-mata libertad-responsabilidad ambicion-justa quedarse-quieto',
+  ambicion: 'cap-meta-de-proceso cap-trocear-la-ambicion cap-compararte-contigo cap-una-apuesta-cada-vez cap-subir-el-liston',
+  autodisciplina: 'cap-si-entonces cap-regla-de-los-dos-minutos cap-disenar-el-entorno cap-tentacion-agrupada cap-reglas-claras',
+  constancia: 'cap-nunca-fallar-dos-veces cap-revision-semanal cap-lo-pequeno-suma cap-motivacion-llega-despues cap-plan-para-dias-malos',
+  emprendedora: 'cap-pre-mortem cap-prueba-pequena cap-cuantos-noes cap-coste-de-esperar cap-controlable-o-no',
+  decisiones: 'cap-pausa-de-diez-minutos cap-decidir-en-frio cap-10-10-10 cap-reversible-o-no cap-merece-la-pena-probar',
   historias: 'historia-airbnb historia-inditex historia-dyson historia-spanx historia-lego historia-netflix historia-quibi historia-mercadona historia-nude-project historia-scuffers historia-pompeii historia-hawkers historia-gymshark historia-represent historia-corteiz historia-trapstar historia-mrbeast historia-eme-studios',
 };
 export const PLAN_MODELOS = {

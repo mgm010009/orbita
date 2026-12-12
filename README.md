@@ -2,7 +2,7 @@
 
 ## 👉 [ABRIR LA APP](https://mgm010009.github.io/orbita/)
 
-Centro de control personal para emprender, pensado para el iPhone: negocios (marketing, cifras, mejoras, ideas, dinero y tiempo), oportunidades (87 modelos de negocio, investigaciones, laboratorio de simulaciones, banco de ideas), aprendizaje (más de 160 artículos visuales, tests, casos prácticos y 16 minicursos) y mentalidad (textos, historias de emprendedores, 10 experiencias narradas y diario privado).
+Centro de control personal para emprender, pensado para el iPhone: negocios (marketing, cifras, mejoras, ideas, dinero y tiempo), oportunidades (87 modelos de negocio, investigaciones, laboratorio de simulaciones, banco de ideas), aprendizaje por pantallas (más de 160 lecciones con ejercicio final y resumen, tests, casos prácticos y 16 cursos por módulos) y mentalidad (25 cápsulas prácticas, 10 experiencias narradas y diario privado). Cada negocio tiene panel de estado, acciones recomendadas, importación de ventas desde CSV y costes fijos automáticos.
 
 React + Vite, sin servidor. Los datos viven solo en el dispositivo (IndexedDB, base `orbita`). La IA es opcional: se conecta con una clave propia en Ajustes, o se copian las peticiones a cualquier asistente.
 

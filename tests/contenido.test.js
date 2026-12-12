@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { validarArticulo, validarModelo, VISUALES } from '../src/content/formato.js';
+import { MATERIAS, validarArticulo, validarDentro, validarModelo, VISUALES } from '../src/content/formato.js';
 import { PLAN, PLAN_MODELOS, ids } from '../src/content/plan.js';
 import { evaluate } from '../src/lib/expr.js';
 
@@ -23,6 +23,7 @@ for (const [k, lista] of Object.entries(PLAN)) {
       for (const e of validarArticulo(a)) errores.push(`${a.id}: ${e}`);
       if (a.materia !== k) errores.push(`${a.id}: materia debería ser ${k}`);
       if (!(a.bloques || []).some((b) => VISUALES.includes(b[0]))) errores.push(`${a.id}: necesita al menos un bloque visual`);
+      if (MATERIAS[k].espacio === 'mentalidad') { if (a.bloques.length > 9 || a.min > 3) errores.push(`${a.id}: una cápsula tiene como mucho 9 bloques y 3 minutos`); if (!a.bloques.some((b) => ['aplica', 'pregunta', 'quiz'].includes(b[0]))) errores.push(`${a.id}: la cápsula necesita un ejercicio`); }
       for (const b of a.bloques || []) if (b[0] === 'calc') {
         const scope = Object.fromEntries(b[1].vars.map((v) => [v.id, v.valor]));
         for (const s of b[1].salidas) if (evaluate(s.formula, scope) === null) errores.push(`${a.id}: «${s.nombre}» no da un número`);
@@ -39,6 +40,7 @@ for (const [k, lista] of Object.entries(PLAN_MODELOS)) {
     const errores = [];
     for (const m of items) {
       for (const e of validarModelo(m)) errores.push(`${m.id}: ${e}`);
+      for (const e of validarDentro(m.dentro)) errores.push(`${m.id}: ${e}`);
       if (m.categoria !== k) errores.push(`${m.id}: categoría`);
       for (const id of m.articulos || []) if (!todos.has(id)) errores.push(`${m.id}: no existe el artículo ${id}`);
     }

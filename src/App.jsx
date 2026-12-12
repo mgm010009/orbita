@@ -26,13 +26,14 @@ import { articulo } from './content/index.js';
 import { MATERIAS } from './content/formato.js';
 
 const NAV = [['inicio', 'Inicio'], ['negocios', 'Negocios'], ['oportunidades', 'Oportunidades'], ['aprender', 'Aprendizaje'], ['mentalidad', 'Mentalidad']];
-const zonaArticulo = (id, s) => MATERIAS[articulo(id, s)?.materia]?.espacio || 'aprender';
+const zonaDe = (e) => (e === 'lecturas' ? 'mentalidad' : e || 'aprender');
+const zonaArticulo = (id, s) => zonaDe(MATERIAS[articulo(id, s)?.materia]?.espacio);
 
 // ruta → [componente, zona, ¿es pantalla principal?]
 const PANTALLAS = {
   inicio: [Inicio, 'inicio', true], negocios: [Negocios, 'negocios', true], panorama: [Panorama, 'negocios'], negocio: [Negocio, 'negocios'], canal: [Canal, 'negocios'],
   oportunidades: [Oportunidades, 'oportunidades', true], modelo: [Modelo, 'oportunidades'], investigacion: [Investigacion, 'oportunidades'], simulador: [Simulador, 'oportunidades'],
-  aprender: [Aprender, 'aprender', true], materia: [Materia, (id) => MATERIAS[id]?.espacio || 'aprender'], articulo: [Articulo, zonaArticulo], curso: [Curso, 'aprender'], test: [Test, 'aprender'], caso: [Caso, 'aprender'], redaccion: [Redaccion, 'aprender'],
+  aprender: [Aprender, 'aprender', true], materia: [Materia, (id) => zonaDe(MATERIAS[id]?.espacio)], articulo: [Articulo, zonaArticulo], curso: [Curso, 'aprender'], test: [Test, 'aprender'], caso: [Caso, 'aprender'], redaccion: [Redaccion, 'aprender'],
   mentalidad: [Mentalidad, 'mentalidad', true], diario: [Diario, 'mentalidad'], experiencia: [Experiencia, 'mentalidad'],
   buscar: [Buscar, 'inicio'], ajustes: [Ajustes, 'inicio'], actividad: [Actividad, 'inicio'],
 };
@@ -63,14 +64,14 @@ export function App() {
 
   if (!s.listo) return <div className="arranque"><Logo t={64} /></div>;
   if (s.error) return <div className="app"><div className="pag"><Vacio icono="alerta" t="No se pueden abrir tus datos" accion={<Boton onClick={() => location.reload()}>Volver a intentarlo</Boton>}>El navegador no deja guardar información. Suele pasar en navegación privada o sin espacio libre.</Vacio></div></div>;
-  const inmersiva = nombre === 'experiencia';
+  const inmersiva = nombre === 'experiencia'; const sinMenu = inmersiva || ['articulo', 'test', 'caso'].includes(nombre);
   return (
     <>
       <div className="luz"><i className="luz-o" /><i className="luz-r" /></div>
       <div className="app">
         <Red clave={clave}><main key={clave} className={cx(!inmersiva && 'pag', dir.current, `p-${nombre}`)}><Pantalla id={id} sub={sub} /></main></Red>
       </div>
-      {!inmersiva && (
+      {!sinMenu && (
         <nav className="nav" aria-label="Principal" style={{ '--i': Math.max(0, NAV.findIndex(([k]) => k === zona)) }}>
           <div><span className="nav-arco" />{NAV.map(([k, l]) => <a key={k} href={`#/${k}`} aria-current={k === zona ? 'page' : undefined} onClick={() => nombre === k && window.scrollTo({ top: 0, behavior: 'smooth' })}><IconoNav n={k} on={k === zona} />{l}</a>)}</div>
         </nav>

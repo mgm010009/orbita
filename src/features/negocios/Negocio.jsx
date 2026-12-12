@@ -18,6 +18,7 @@ import { Ideas } from './Ideas.jsx';
 import { Dinero } from './Dinero.jsx';
 import { Tiempo } from './Tiempo.jsx';
 import { PanelDinero, Semana, SinIngresos, tieneIngresos } from './Pulso.jsx';
+import { Fijos, Importar, Mando } from './Gestion.jsx';
 
 const TABS = [['resumen', 'Resumen'], ['marketing', 'Marketing'], ['cifras', 'Cifras'], ['mejoras', 'Mejoras'], ['ideas', 'Ideas'], ['dinero', 'Dinero'], ['tiempo', 'Tiempo']];
 const P = { resumen: Resumen, marketing: Marketing, cifras: Cifras, mejoras: Mejoras, ideas: Ideas, dinero: Dinero, tiempo: Tiempo };
@@ -45,7 +46,7 @@ export function Negocio({ id, sub }) {
 }
 
 function Resumen({ n, s, editar }) {
-  const [sem, setSem] = useState(false);
+  const [sem, setSem] = useState(false); const [ven, setVen] = useState(null);
   const h = hoy(); const r = { desde: masDias(h, -29), hasta: h }; const a = { desde: masDias(h, -59), hasta: masDias(h, -30) };
   const ap = useApuntes(n.id); const c = cuentas(ap, r); const ca = cuentas(ap, a); const datos = lista(s, 'dato').filter((d) => d.negocioId === n.id);
   const clave = metricasDe(n).map((m) => ({ m, v: valorMetrica(datos, m, r), x: variacion(valorMetrica(datos, m, r), valorMetrica(datos, m, a)) })).filter((x) => x.v !== null).slice(0, 4);
@@ -56,10 +57,11 @@ function Resumen({ n, s, editar }) {
   const hay = c.ingresos || c.costes || clave.length || min || pub.cpa;
   return (
     <>
-      {n.descripcion ? <p className="texto">{n.descripcion}</p> : <button type="button" className="falta" onClick={editar}><Icono n="editar" t={17} />Escribe de qué va en una frase</button>}
-      {n.objetivos && <Seccion t="Objetivos"><ul className="metas">{n.objetivos.split('\n').filter((x) => x.trim()).map((o, i) => <li key={i}><Icono n="diana" t={18} /><span>{o.replace(/^[-•]\s*/, '')}</span></li>)}</ul></Seccion>}
-      <button type="button" className="semana-b" onClick={() => setSem(true)}><span><Icono n="pluma" t={20} /></span><div><b>Apuntar la semana</b><small>Dinero, publicidad, cifras, horas y fallos en un solo paso</small></div><Icono n="sig" t={16} /></button>
+      <Mando n={n} abrirSemana={() => setSem(true)} abrirFijos={() => setVen('fijos')} />
+      <div className="atajos">{[['pluma', 'Apuntar la semana', () => setSem(true)], ['descarga', 'Importar ventas', () => setVen('importar')], ['reloj', 'Costes fijos', () => setVen('fijos')], ['llave', 'Un problema', () => cambiar(`negocio/${n.id}/mejoras`)]].map(([i, l, f]) => <button key={l} type="button" onClick={f}><span><Icono n={i} t={20} /></span>{l}</button>)}</div>
       <Semana n={n} s={s} abierto={sem} cerrar={() => setSem(false)} />
+      <Importar n={n} abierto={ven === 'importar'} cerrar={() => setVen(null)} />
+      <Fijos n={n} abierto={ven === 'fijos'} cerrar={() => setVen(null)} />
       {!tieneIngresos(ap) && <Seccion t="Camino al primer ingreso"><SinIngresos n={n} ap={ap} /></Seccion>}
       <Seccion t="Últimos 30 días">
         {hay ? <div className="mosaico">
@@ -73,6 +75,7 @@ function Resumen({ n, s, editar }) {
       {pend.length > 0 && <Seccion t="Problemas pendientes" accion={<Mas onClick={() => ver('mejoras')} />}><div className="lista">{pend.map((m) => <button key={m.id} type="button" className="fila" onClick={() => ver('mejoras')}><span className={`prio ${m.prioridad}`} /><div><b>{m.titulo}</b>{m.solucion && <small>{m.solucion}</small>}</div></button>)}</div></Seccion>}
       {hechas.length > 0 && <Seccion t="Últimas mejoras"><div className="lista">{hechas.map((m) => <button key={m.id} type="button" className="fila" onClick={() => ver('mejoras')}><span className="ic" style={{ '--c': 'var(--bien)' }}><Icono n="ok" t={18} /></span><div><b>{m.titulo}</b>{m.resultado && <small>{m.resultado}</small>}</div></button>)}</div></Seccion>}
       {hay ? <AyudaIA titulo="Analizar con IA" texto="Lee las cifras de este negocio y propone qué mejorar." tarea="analisis" refId={`negocio:${n.id}`} contexto={() => resumenParaIA(s, n)} /> : null}
+      {(n.descripcion || n.objetivos) && <Seccion t="De qué va"><p className="texto">{n.descripcion}</p>{n.objetivos && <ul className="metas sep">{n.objetivos.split('\n').filter((x) => x.trim()).map((o, i) => <li key={i}><Icono n="diana" t={18} /><span>{o.replace(/^[-•]\s*/, '')}</span></li>)}</ul>}</Seccion>}
       {textos.length > 0 && <Seccion t="La ficha" accion={<Mas onClick={editar}>Editar</Mas>}><dl className="defs">{textos.map(([k, l]) => <div key={k}><dt>{l}</dt><dd>{n[k]}</dd></div>)}</dl></Seccion>}
       <Relaciones de={`negocio:${n.id}`} tipos={['articulo', 'investigacion', 'idea', 'recurso', 'simulacion', 'modelo']} />
       <Seccion t="Historial"><FilasActividad negocioId={n.id} max={6} /></Seccion>

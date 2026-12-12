@@ -9,6 +9,7 @@ import { Formulario } from '../../ui/formulario.jsx';
 import { Icono } from '../../ui/Icono.jsx';
 import { useApuntes, useBorrado } from '../comun/fichas.jsx';
 import { Periodo, rango } from './Negocios.jsx';
+import { Fijos, Importar } from './Gestion.jsx';
 
 const CLASES = { ingreso: 'Ingreso', gasto: 'Gasto', aporte: 'Pongo dinero', retirada: 'Saco dinero' }; const normal = (v) => ['ingreso', 'gasto'].includes(v.clase);
 const CAMPOS = [
@@ -25,7 +26,7 @@ const CAMPOS = [
 ];
 
 export function Dinero({ n, s }) {
-  const [form, setForm] = useState(null); const [p, setP] = useState('mes'); const [exp, setExp] = useState(false); const { avisar } = useAvisos(); const quitar = useBorrado();
+  const [form, setForm] = useState(null); const [ven, setVen] = useState(null); const [p, setP] = useState('mes'); const [exp, setExp] = useState(false); const { avisar } = useAvisos(); const quitar = useBorrado();
   const ap = useApuntes(n.id); const r = rango(p); const c = cuentas(ap, r); const meses = ultimosMeses(6); const ser = porMes(ap, meses); const gastos = reparto(ap, 'gasto', r); const pend = cuentas(ap, { hasta: hoy() });
   const l = ap.filter((m) => dentro(m.fecha, r)).sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0)); const vacio = !ap.length;
   const abrir = (m) => { if (m.deCampana) { ir(`canal/${m.canalId}`); return; } const o = uno(s, 'mov', m.id); setForm({ item: { ...o, categoriaI: o.categoria, hecho: Boolean(o.pagado) } }); };
@@ -39,6 +40,8 @@ export function Dinero({ n, s }) {
         {gastos.length > 0 && <Seccion t="Distribución de gastos"><div className="tar"><Reparto partes={gastos.map(([k, v]) => ({ l: CAT_GASTO[k] || 'Otros gastos', v }))} /></div></Seccion>}
         {l.length > 0 && <Seccion t="Movimientos"><div className="lista">{l.slice(0, 60).map((m, i) => <button key={`${m.id}${m.n ?? ''}${i}`} type="button" className="fila corta" onClick={() => abrir(m)}><div><b>{m.deCampana ? uno(s, 'canal', m.canalId)?.nombre || 'Publicidad' : m.concepto || (m.clase === 'ingreso' ? CAT_INGRESO[m.categoria] : CAT_GASTO[m.categoria]) || CLASES[m.clase]}</b><small>{[fechaCorta(m.fecha), m.deCampana && 'desde Marketing', m.repite === 'mensual' && 'cada mes', m.repite === 'anual' && 'cada año', !m.pagado && 'pendiente'].filter(Boolean).join(', ')}</small></div><strong className={['ingreso', 'aporte'].includes(m.clase) ? 'bien' : ''}>{['ingreso', 'aporte'].includes(m.clase) ? '+' : '−'}{fmt(m.importe, '€')}</strong></button>)}</div></Seccion>}
       </>}
+      <div className="atajos sep">{[['descarga', 'Importar CSV', 'importar'], ['reloj', 'Costes fijos', 'fijos']].map(([i, l, k]) => <button key={k} type="button" onClick={() => setVen(k)}><span><Icono n={i} t={20} /></span>{l}</button>)}</div>
+      <Importar n={n} abierto={ven === 'importar'} cerrar={() => setVen(null)} /><Fijos n={n} abierto={ven === 'fijos'} cerrar={() => setVen(null)} />
       <Boton className="flota" icono="mas" onClick={() => setForm({})}>Movimiento</Boton>
       <Formulario abierto={Boolean(form)} cerrar={() => setForm(null)} titulo={form?.item ? 'Editar movimiento' : 'Nuevo movimiento'} campos={CAMPOS} inicial={form?.item} guardar={(v) => {
         const esN = normal(v); guardar('mov', { ...form.item, negocioId: n.id, clase: v.clase, importe: v.importe, concepto: v.concepto, categoria: v.clase === 'gasto' ? v.categoria || 'otros' : v.clase === 'ingreso' ? v.categoriaI || 'otros' : null, fecha: v.fecha, repite: esN ? v.repite : 'no', fin: esN && v.repite !== 'no' ? v.fin || null : null, pagado: !esN || v.repite !== 'no' ? v.fecha : v.hecho ? v.pagado || v.fecha : null }); avisar('Movimiento guardado');

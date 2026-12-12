@@ -14,10 +14,17 @@ export const MATERIAS = {
   estrategia: { nombre: 'Estrategia', largo: 'Estrategia empresarial', color: '#8fb1d9', espacio: 'aprender' },
   gestion: { nombre: 'Gestión', largo: 'Gestión de negocios', color: '#9ccc5a', espacio: 'aprender' },
   aplicada: { nombre: 'Mentalidad aplicada', largo: 'Mentalidad aplicada al emprendimiento', color: '#e8bd6a', espacio: 'aprender' },
-  mentalidad: { nombre: 'Mentalidad emprendedora', largo: 'Mentalidad emprendedora', color: '#f0b45c', espacio: 'mentalidad' },
-  productividad: { nombre: 'Contra la procrastinación', largo: 'Productividad y procrastinación', color: '#ec8f5a', espacio: 'mentalidad' },
-  filosofia: { nombre: 'Filosofía', largo: 'Filosofía y reflexiones', color: '#d9c39a', espacio: 'mentalidad' },
-  historias: { nombre: 'Historias', largo: 'Historias empresariales', color: '#c98b6b', espacio: 'mentalidad' },
+  historias: { nombre: 'Historias', largo: 'Historias de emprendedores', color: '#c98b6b', espacio: 'aprender' },
+  // Cápsulas de Mentalidad: piezas cortas y prácticas
+  ambicion: { nombre: 'Ambición y mentalidad', largo: 'Ambición y mentalidad', color: '#f0b45c', espacio: 'mentalidad', icono: 'diana' },
+  autodisciplina: { nombre: 'Autodisciplina y autocontrol', largo: 'Autodisciplina y autocontrol', color: '#ec8f5a', espacio: 'mentalidad', icono: 'candado' },
+  constancia: { nombre: 'Motivación y constancia', largo: 'Motivación y constancia', color: '#e8c06a', espacio: 'mentalidad', icono: 'linea' },
+  emprendedora: { nombre: 'Mentalidad emprendedora', largo: 'Mentalidad emprendedora', color: '#f2a167', espacio: 'mentalidad', icono: 'orbita' },
+  decisiones: { nombre: 'Impulsos y decisiones', largo: 'Control de impulsos y toma de decisiones', color: '#d9a77a', espacio: 'mentalidad', icono: 'comparar' },
+  // Lecturas largas anteriores: siguen disponibles, fuera de la vista principal
+  mentalidad: { nombre: 'Mentalidad emprendedora', largo: 'Lecturas: mentalidad', color: '#f0b45c', espacio: 'lecturas' },
+  productividad: { nombre: 'Contra la procrastinación', largo: 'Lecturas: procrastinación', color: '#ec8f5a', espacio: 'lecturas' },
+  filosofia: { nombre: 'Filosofía', largo: 'Lecturas: filosofía', color: '#d9c39a', espacio: 'lecturas' },
 };
 export const NIVELES = { 1: 'Básico', 2: 'Intermedio', 3: 'Avanzado' };
 export const UNIDADES = ['€', '%', 'n', 'h', 'x', 'meses', 'días', 'pts'];
@@ -140,5 +147,18 @@ export function validarPractica(x) {
     need(arr(x.pasos, 3, 6, (p) => obj(p) && txt(p.t, 420) && arr(p.ops, 2, 4, (o) => obj(o) && txt(o.l, 160) && [0, 1, 2].includes(o.p) && txt(o.e, 360)) && p.ops.some((o) => o.p === 2)), 'pasos: 3-6 { t(420), ops 2-4 { l(160), p 0|1|2, e(360) } con al menos una de 2 puntos }');
     need(txt(x.cierre, 600), 'cierre (600)');
   }
+  return e;
+}
+
+// ---------- Modelos por dentro: variantes, operativa, cuentas de una venta ----------
+export function validarDentro(d) {
+  const e = []; const need = (ok, m) => ok || e.push(m);
+  if (!obj(d)) return ['falta dentro'];
+  need(arr(d.variantes, 2, 5, (v) => obj(v) && txt(v.n, 40) && txt(v.r, 170) && arr(v.inv, 2, 2, num) && v.inv[0] <= v.inv[1] && txt(v.margen, 40) && txt(v.cobro, 130) && txt(v.stock, 70) && txt(v.riesgo, 150) && txt(v.para, 130)), 'variantes: 2-5 { n(40), r(170), inv [min,max], margen(40), cobro(130), stock(70), riesgo(150), para(130) }');
+  need(arr(d.ciclo, 4, 7, par(160)), 'ciclo: 4-7 [paso(60), detalle(160)]');
+  need(obj(d.cuentas) && txt(d.cuentas.t, 90) && num(d.cuentas.precio) && d.cuentas.precio > 0 && arr(d.cuentas.partes, 3, 8, (p) => Array.isArray(p) && txt(p[0], 32) && num(p[1]) && p[1] > 0) && txt(d.cuentas.nota, 220), 'cuentas { t(90), precio, partes 3-8 [concepto(32), importe>0], nota(220) }');
+  need(arr(d.semana, 3, 5, par(170)), 'semana: 3-5 [momento(60), qué haces(170)]');
+  need(arr(d.errores, 3, 4, (x) => txt(x, 170)), 'errores: 3-4 (170)');
+  need(arr(d.numeros, 2, 4, par(130)), 'numeros: 2-4 [indicador(60), referencia(130)]');
   return e;
 }
