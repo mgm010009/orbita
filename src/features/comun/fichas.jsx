@@ -2,13 +2,15 @@
 import { useMemo, useState } from 'react';
 import { borrar, guardar, lista, uno, useDatos } from '../../data/store.js';
 import { apuntes } from '../../data/calculos.js';
-import { CATEGORIAS, CLASES_IDEA, ESTADOS, ESTADOS_MEJORA, ORDEN_ESTADOS, PRIORIDADES, SECTORES, TINTES, TIPOS_MEJORA, TIPOS_RECURSO } from '../../data/catalogo.js';
+import { CANALES, CATEGORIAS, CLASES_IDEA, ESTADOS, ESTADOS_MEJORA, ORDEN_ESTADOS, PRIORIDADES, SECTORES, TINTES, TIPOS_MEJORA, TIPOS_RECURSO } from '../../data/catalogo.js';
 import { cx, dominio, enlace, hash, hoy, ir, norm } from '../../lib/util.js';
 import { articulos, cursos, modelo, MODELOS } from '../../content/index.js';
 import { BotonIcono, Panel, Seccion, useAvisos } from '../../ui/base.jsx';
 import { Formulario } from '../../ui/formulario.jsx';
 import { Icono } from '../../ui/Icono.jsx';
 
+// Canales con los que suele empezar cada tipo de negocio. Se pueden borrar o añadir después.
+const CANALES_TIPO = { app: ['tiktok', 'instagram', 'seo'], saas: ['seo', 'googleAds', 'email'], ecommerce: ['instagramAds', 'tiktok', 'email'], ropa: ['instagram', 'tiktok', 'influencers'], marca: ['instagram', 'tiktok', 'email'], youtube: ['youtube', 'colaboraciones'], redes: ['tiktok', 'instagram'], agencia: ['directa', 'seo', 'colaboraciones'], servicios: ['directa', 'seo'], automatizacion: ['directa', 'seo'], ia: ['directa', 'seo'], fisico: ['instagram', 'directa'], digital: ['instagram', 'email', 'afiliacion'] };
 export const colorDe = (n) => n?.color || TINTES[hash(n?.id || '') % 8];
 export const Insignia = ({ n, t = 44 }) => <span className="insig" style={{ '--c': colorDe(n), width: t, height: t, borderRadius: t * 0.31 }}>{n.imagen ? <img src={n.imagen} alt="" /> : <Icono n={CATEGORIAS[n.categoria]?.icono} t={t * 0.5} />}</span>;
 
@@ -66,7 +68,9 @@ export function Ficha({ tipo, abierto, cerrar, item, base, luego, extra }) {
     if (tipo === 'negocio' && item?.id && item.categoria !== d.categoria) d.metricas = [...new Set([...item.metricas, ...CATEGORIAS[d.categoria].metricas])];
     if (tipo === 'idea') d.estado ||= 'nueva';
     if (tipo === 'recurso' && d.url) d.url = enlace(d.url);
-    const x = guardar(tipo, d); avisar(hecho); luego?.(x);
+    const x = guardar(tipo, d);
+    if (tipo === 'negocio' && !item?.id) { const cs = CANALES_TIPO[d.categoria] || []; cs.forEach((c) => guardar('canal', { negocioId: x.id, clase: c, nombre: CANALES[c].nombre })); avisar(cs.length ? `Negocio creado con ${cs.length} canales habituales` : hecho); } else avisar(hecho);
+    luego?.(x);
   }} />;
 }
 

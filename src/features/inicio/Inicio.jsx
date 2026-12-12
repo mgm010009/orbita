@@ -11,6 +11,7 @@ import { Icono, Logo } from '../../ui/Icono.jsx';
 import { Ficha, Insignia, colorDe, useApuntes } from '../comun/fichas.jsx';
 import { FilasActividad } from '../comun/Actividad.jsx';
 import { Portada } from '../aprender/Portada.jsx';
+import { progresoCurso } from '../aprender/Cursos.jsx';
 import { EXPERIENCIAS } from '../mentalidad/experiencias.js';
 import { Horizonte } from '../mentalidad/Horizonte.jsx';
 
@@ -80,7 +81,9 @@ export function Inicio() {
   const arts = revisados(s).filter((a) => MATERIAS[a.materia].espacio === 'aprender'); const dia = Math.floor(Date.now() / 864e5);
   const pend = arts.filter((a) => lectura(s, a.id)?.estado === 'pendiente').slice(0, 2);
   const libres = arts.filter((a) => !lectura(s, a.id)?.estado); const sug = [...pend]; for (let i = 0; sug.length < 3 && i < libres.length; i++) { const a = libres[(dia * 7 + i * 31) % libres.length]; if (!sug.includes(a)) sug.push(a); }
-  const cur = cursos(s).map((x) => { const t = x.modulos.flatMap((m) => m.articulos); return { x, n: t.filter((i) => ['leido', 'aprendido', 'aplicado'].includes(lectura(s, i)?.estado)).length, t: t.length }; }).filter((x) => x.n > 0 && x.n < x.t).sort((a, b) => b.n / b.t - a.n / a.t)[0];
+  // Lo último que dejaste a medias: una lección o un curso, con su porcentaje exacto.
+  const empezadas = revisados(s).map((a) => ({ a, l: lectura(s, a.id) })).filter(({ l }) => l?.pantalla > 0 && l.total && !['leido', 'aprendido', 'aplicado'].includes(l.estado)).sort((x, y) => (y.l.visto || 0) - (x.l.visto || 0));
+  const medias = empezadas[0]; const cur = cursos(s).map((x) => ({ x, p: progresoCurso(s, x), pos: lista(s, 'cursoPos').find((c) => c.id === `cp:${x.id}`) })).filter((x) => x.p > 0 && x.p < 1).sort((a, b) => (b.pos?.editado || 0) - (a.pos?.editado || 0))[0];
   const ex = EXPERIENCIAS[dia % EXPERIENCIAS.length];
 
   return (
@@ -96,8 +99,9 @@ export function Inicio() {
 
       {(ap.length > 0 || !nuevo) && <button type="button" className="dinero" onClick={() => ir('panorama')}><span className="dinero-t"><span className="mayus">{mesLargo(mes)}</span><Icono n="sig" t={15} /></span><span><small>Ingresos</small><b><Cifra v={c.ingresos} u="€" corto /></b></span><span><small>Costes</small><b><Cifra v={c.costes} u="€" corto /></b></span><span><small>Resultado</small><b className={c.beneficio < 0 ? 'mal' : c.beneficio > 0 ? 'bien' : ''}><Cifra v={c.beneficio} u="€" corto /></b></span>{serie.some((v) => v) && <span className="dinero-g"><Chispa puntos={serie} w={300} h={38} color="#45d6ad" /><small>Resultado de {mesCorto(seis[0])} a {mesCorto(seis[5])}</small></span>}</button>}
 
-      <Seccion t={pend.length || cur ? 'Sigue aprendiendo' : 'Para aprender hoy'} accion={<Mas onClick={() => ir('aprender')}>Biblioteca</Mas>}>
-        {cur && <button type="button" className="tar cur-mini" onClick={() => ir(`curso/${cur.x.id}`)}><span className="ic"><Icono n="curso" t={20} /></span><div><h3>{cur.x.titulo}</h3><Progreso v={cur.n / cur.t} /></div><em>{cur.n} de {cur.t}</em></button>}
+      <Seccion t={pend.length || cur || medias ? 'Sigue aprendiendo' : 'Para aprender hoy'} accion={<Mas onClick={() => ir('aprender')}>Biblioteca</Mas>}>
+        {medias && <button type="button" className="tar cur-mini" style={{ '--c': MATERIAS[medias.a.materia].color }} onClick={() => ir(`articulo/${medias.a.id}`)}><span className="ic"><Icono n="seguir" t={20} /></span><div><small className="flojo">Continúa la lección</small><h3>{medias.a.titulo}</h3><Progreso v={medias.l.pantalla / (medias.l.total - 1)} /></div><em>{Math.round((medias.l.pantalla / (medias.l.total - 1)) * 100)} %</em></button>}
+        {cur && <button type="button" className="tar cur-mini" onClick={() => ir(`curso/${cur.x.id}`)}><span className="ic"><Icono n="curso" t={20} /></span><div><small className="flojo">Tu curso</small><h3>{cur.x.titulo}</h3><Progreso v={cur.p} /></div><em>{Math.round(cur.p * 100)} %</em></button>}
         <div className="carril">{sug.map((a) => <button key={a.id} type="button" className="pieza" style={{ '--c': MATERIAS[a.materia].color }} onClick={() => ir(`articulo/${a.id}`)}><Portada a={a} /><b>{a.titulo}</b><small>{MATERIAS[a.materia].nombre}, {a.min} min</small></button>)}</div>
       </Seccion>
 
